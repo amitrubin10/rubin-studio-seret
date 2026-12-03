@@ -1,0 +1,419 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<meta property="og:type" content="website">
+<meta property="og:title" content="בוחרים תמונות לסרט">
+<meta property="og:description" content="מסמנים את התמונות שרוצים בסרט ושולחים בוואטסאפ. Rubin Studio">
+<meta property="og:image" content="https://amitrubin10.github.io/rubin-studio-seret/og-photos.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<title>הסרט של נועם</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Frank+Ruhl+Libre:wght@500;700&family=Assistant:wght@400;600;700&display=swap">
+<style>
+:root { color-scheme: light; --bg:#f7f3ec; --card:#fffdf9; --ink:#22262f; --soft:#6b6f7a;
+  --line:#e4ddd0; --gold:#b4883a; --pick:#c2405a; --pick-soft:#f6e1e6; --navy:#1d2a44;
+  --display:"Frank Ruhl Libre",Georgia,serif; --body:"Assistant","Segoe UI",system-ui,sans-serif; }
+@media (prefers-color-scheme: dark) { :root { color-scheme: dark; --bg:#15171c; --card:#1e2128;
+  --ink:#eeeae2; --soft:#a2a7b2; --line:#343844; --gold:#d9b267; --pick:#ef7f97;
+  --pick-soft:#3a2229; --navy:#d6def0; } }
+* { box-sizing:border-box; min-width:0; }
+body { margin:0; background:var(--bg); color:var(--ink); font:16px/1.6 var(--body);
+  padding-bottom:150px; overflow-x:clip; }
+.top { padding:28px max(16px,4vw) 8px; max-width:1100px; margin:0 auto; }
+.brand { font-size:13px; color:var(--gold); font-weight:700; letter-spacing:.02em; }
+h1 { font-family:var(--display); font-size:clamp(30px,6vw,46px); line-height:1.1; margin:6px 0 12px; }
+.intro { max-width:60ch; color:var(--soft); margin:0 0 6px; }
+.intro b { color:var(--ink); }
+.how { display:flex; flex-wrap:wrap; gap:8px 18px; font-size:14px; color:var(--soft); margin:10px 0 0; padding:0; list-style:none; }
+.how li::before { content:"• "; color:var(--gold); }
+section { max-width:1100px; margin:26px auto 0; padding:0 max(16px,4vw); }
+.chead { position:sticky; top:0; z-index:5; background:var(--bg); padding:10px 0 8px;
+  border-bottom:2px solid var(--gold); display:flex; flex-wrap:wrap; align-items:baseline; gap:4px 14px; }
+.chead h2 { font-family:var(--display); font-weight:500; font-size:26px; margin:0; }
+.chead .yrs { color:var(--soft); font-size:15px; }
+.chead .cnt { margin-inline-start:auto; font-size:14px; color:var(--soft); font-variant-numeric:tabular-nums; }
+.chead .cnt b { color:var(--ink); }
+.grid { display:grid; gap:8px; grid-template-columns:repeat(auto-fill,minmax(150px,1fr)); margin-top:12px; }
+@media (max-width:420px) { .grid { grid-template-columns:repeat(3,minmax(0,1fr)); gap:5px; } }
+.it { position:relative; aspect-ratio:1; border-radius:6px; overflow:hidden; background:var(--line); }
+.it button.sel { all:unset; cursor:pointer; position:absolute; inset:0; display:block; }
+.it img { width:100%; height:100%; object-fit:cover; display:block; transition:transform .15s; }
+.it[data-on="1"] { outline:4px solid var(--pick); outline-offset:-4px; }
+.it[data-on="1"] img { transform:scale(.94); }
+.heart { position:absolute; top:6px; inset-inline-start:6px; width:30px; height:30px; border-radius:50%;
+  display:grid; place-items:center; font-size:16px; background:rgba(255,255,255,.85); color:#999;
+  pointer-events:none; }
+.it[data-on="1"] .heart { background:var(--pick); color:#fff; }
+.zoom { position:absolute; bottom:6px; inset-inline-end:6px; width:36px; height:36px; border-radius:50%;
+  border:0; background:rgba(20,24,34,.7); color:#fff; font-size:17px; cursor:pointer; }
+.sel:focus-visible, .zoom:focus-visible, button:focus-visible { outline:3px solid var(--gold); outline-offset:2px; }
+.bar { position:fixed; inset:auto 0 0 0; z-index:20; background:var(--card); border-top:1px solid var(--line);
+  box-shadow:0 -6px 20px rgba(0,0,0,.08); padding:10px max(16px,4vw) calc(10px + env(safe-area-inset-bottom,0px)); }
+.bar-in { max-width:1100px; margin:0 auto; display:grid; gap:8px; }
+.line1 { display:flex; flex-wrap:wrap; gap:4px 16px; align-items:baseline; font-variant-numeric:tabular-nums; }
+.line1 .big { font-size:20px; font-weight:700; }
+.line1 .len { color:var(--soft); font-size:14px; }
+.meter { height:10px; border-radius:6px; background:var(--line); overflow:hidden; }
+.meter i { display:block; height:100%; width:0; background:var(--gold); transition:width .2s; }
+.meter[data-over="1"] i { background:var(--pick); }
+.btns { display:flex; gap:8px; }
+.btns button { font:inherit; font-weight:700; font-size:16px; min-height:46px; border-radius:8px; cursor:pointer; }
+.send { flex:1; border:0; background:#1f9d55; color:#fff; }
+.copy { padding:0 16px; border:1px solid var(--line); background:var(--card); color:var(--ink); }
+.msg { font-size:13px; color:var(--soft); min-height:1em; max-height:22vh; overflow:auto; white-space:pre-line; user-select:text; }
+.viewer { position:fixed; inset:0; z-index:50; background:rgba(10,12,16,.96); display:none;
+  flex-direction:column; color:#eee; }
+.viewer[data-open="1"] { display:flex; }
+.v-stage { flex:1; min-height:0; display:flex; align-items:center; justify-content:center; padding:8px; }
+.v-stage img { max-width:100%; max-height:calc(100vh - 150px); max-height:calc(100dvh - 150px); object-fit:contain; }
+.v-row { display:flex; gap:8px; justify-content:center; align-items:center; padding:10px 12px calc(12px + env(safe-area-inset-bottom,0px)); flex-wrap:wrap; }
+.v-row button { font:inherit; font-size:16px; min-height:46px; padding:0 16px; border-radius:8px; cursor:pointer;
+  border:1px solid #3a3f4b; background:#1f232b; color:#eee; }
+.v-row .v-pick { background:var(--pick); border-color:var(--pick); color:#fff; min-width:150px; font-weight:700; }
+.viewer[data-on="1"] .v-pick { background:#3a3f4b; border-color:#3a3f4b; }
+.v-top { display:flex; justify-content:space-between; align-items:center; padding:10px 12px; font-size:14px; }
+.toc { display:flex; flex-wrap:wrap; gap:6px; margin:10px 0 0; }
+.toc a { font-size:14px; color:var(--ink); text-decoration:none; border:1px solid var(--line);
+  background:var(--card); border-radius:999px; padding:4px 12px; min-height:32px; display:inline-flex; align-items:center; }
+.toc a span { color:var(--soft); margin-inline-start:6px; font-variant-numeric:tabular-nums; }
+.gh { font-family:var(--display); font-weight:500; font-size:20px; margin:22px 0 0; color:var(--navy);
+  scroll-margin-top:70px; display:flex; align-items:baseline; gap:10px; }
+.gh span { font-family:var(--body); font-size:14px; color:var(--soft); }
+.ways { max-width:1100px; margin:22px auto 0; padding:0 max(16px,4vw); }
+.ways-box { background:var(--card); border:1px solid var(--line); border-radius:12px; padding:16px max(12px,2vw) 6px; }
+.ways-box h2 { font-family:var(--display); font-weight:500; font-size:28px; margin:0; }
+.ways-box .wintro { color:var(--soft); margin:4px 0 0; max-width:62ch; }
+.ways-box .wcnt { font-size:15px; margin:8px 0 0; font-variant-numeric:tabular-nums; }
+.way { border-top:1px solid var(--line); padding:12px 0 14px; margin-top:12px; }
+.way h3 { margin:0; font-size:18px; display:flex; gap:8px; align-items:baseline; }
+.way h3 .ok { font-size:14px; color:var(--soft); font-weight:400; }
+.way[data-done="1"] h3 .ok { color:#1f9d55; font-weight:700; }
+.wrow { display:grid; grid-template-columns:repeat(5,minmax(0,1fr)); gap:8px; margin-top:8px; }
+@media (max-width:520px) { .wrow { display:flex; overflow-x:auto; scroll-snap-type:x mandatory; gap:6px; padding-bottom:4px; }
+  .wrow .it { flex:0 0 38%; scroll-snap-align:start; } }
+.it .tag { position:absolute; bottom:6px; inset-inline-start:6px; font-size:12px; background:rgba(20,24,34,.7);
+  color:#fff; border-radius:4px; padding:1px 6px; pointer-events:none; }
+.it .letter { position:absolute; top:6px; inset-inline-end:6px; font-size:13px; font-weight:700; background:rgba(255,255,255,.85);
+  color:#333; border-radius:4px; padding:0 6px; pointer-events:none; }
+.it[data-on="1"] .letter { background:var(--pick); color:#fff; }
+.wnote { margin:4px 0 0; font-size:14px; color:var(--soft); max-width:70ch; }
+.wmore { display:flex; flex-wrap:wrap; gap:8px; align-items:center; margin-top:8px; font-size:14px; }
+.wbtn { font:inherit; font-size:14px; min-height:40px; padding:6px 12px; border-radius:8px; cursor:pointer;
+  background:none; border:1px solid var(--line); color:var(--ink); }
+.wbtn:hover { border-color:var(--gold); }
+.wx { display:flex; align-items:center; gap:8px; color:#1f9d55; font-weight:700; }
+.wx img { width:64px; height:64px; object-fit:cover; border-radius:6px; border:2px solid var(--pick); }
+.aim { position:fixed; top:0; inset-inline:0; z-index:30; background:var(--navy); color:#fff; padding:10px 16px;
+  display:flex; gap:12px; align-items:center; justify-content:center; flex-wrap:wrap; font-size:15px;
+  box-shadow:0 2px 10px rgba(0,0,0,.25); }
+.aim[hidden] { display:none; }
+.aim button { font:inherit; min-height:40px; padding:4px 14px; border-radius:8px; border:1px solid #fff; background:none; color:#fff; cursor:pointer; }
+@media (prefers-color-scheme: dark) { .aim { color:#111; } .aim button { border-color:#111; color:#111; } }
+.line2 { font-size:14px; color:var(--soft); font-variant-numeric:tabular-nums; }
+.line2 b { color:var(--ink); }
+@media (prefers-reduced-motion: reduce) { * { transition:none !important; } }
+</style></head><body>
+<header class="top">
+  <div class="brand">Rubin Studio</div>
+  <h1>בוחרים תמונות לסרט של נועם</h1>
+  <p class="intro">כאן כל התמונות ששלחתם, אחרי שהוצאנו כפולות ותמונות מטושטשות. <b>סמנו את התמונות שאתם רוצים בסרט, בערך <span id="t-target"></span>.</b> ליד כל פרק כתוב כמה מומלץ לבחור ממנו, כדי שכל התקופות ייכנסו.</p>
+  <p class="intro" id="intro2" hidden></p>
+  <ul class="how">
+    <li>לחיצה על תמונה בוחרת אותה, לחיצה נוספת מבטלת</li>
+    <li>⤢ מגדיל את התמונה</li>
+    <li>הבחירה נשמרת בטלפון, אפשר לחזור אחר כך</li>
+    <li>בסוף, "שלחו לעמית"</li>
+  </ul>
+</header>
+<div class="aim" id="aim" role="status" hidden><span id="aim-t"></span><button type="button" id="aim-x">ביטול</button></div>
+<div class="ways" id="ways" hidden></div>
+<main id="list"></main>
+
+<div class="bar" role="region" aria-label="סיכום הבחירה"><div class="bar-in">
+  <div class="line1"><span class="big" id="b-count">0</span><span>מתוך כ-<span id="b-target"></span> תמונות</span>
+    <span class="len" id="b-len"></span></div>
+  <div class="meter" id="meter"><i id="meter-i"></i></div>
+  <div class="line2" id="b-ways" hidden></div>
+  <div class="btns"><button class="send" id="send" type="button">שלחו לעמית בוואטסאפ</button>
+    <button class="copy" id="copy" type="button">העתק</button></div>
+  <div class="msg" id="msg" aria-live="polite"></div>
+</div></div>
+
+<div class="viewer" id="viewer" role="dialog" aria-modal="true" aria-label="תמונה בגדול" data-open="0">
+  <div class="v-top"><span id="v-info"></span><button type="button" id="v-close" style="font:inherit;background:none;border:0;color:#eee;font-size:16px;min-height:44px;cursor:pointer">סגור ✕</button></div>
+  <div class="v-stage" id="v-stage"><img id="v-img" alt=""></div>
+  <div class="v-row"><button type="button" id="v-prev">→ הקודמת</button>
+    <button type="button" class="v-pick" id="v-pick">❤ לבחור</button>
+    <button type="button" id="v-next">הבאה ←</button></div>
+</div>
+
+<script>
+{
+const D = {"items": [{"n": 1, "c": 1, "up": true, "g": "baby"}, {"n": 2, "c": 1, "up": true, "g": "baby"}, {"n": 3, "c": 1, "up": true, "g": "baby"}, {"n": 4, "c": 1, "up": true, "g": "baby"}, {"n": 5, "c": 1, "up": true, "g": "baby"}, {"n": 6, "c": 1, "up": true, "g": "baby"}, {"n": 7, "c": 1, "up": true, "g": "baby"}, {"n": 8, "c": 1, "up": true, "g": "baby"}, {"n": 9, "c": 1, "up": true, "g": "baby"}, {"n": 10, "c": 1, "up": true, "g": "baby"}, {"n": 11, "c": 1, "up": false, "g": "baby"}, {"n": 12, "c": 1, "up": false, "g": "baby"}, {"n": 13, "c": 1, "up": true, "g": "baby"}, {"n": 14, "c": 1, "up": true, "g": "baby"}, {"n": 15, "c": 1, "up": true, "g": "baby"}, {"n": 16, "c": 1, "up": false, "g": "baby"}, {"n": 17, "c": 1, "up": true, "g": "baby"}, {"n": 18, "c": 1, "up": true, "g": "baby"}, {"n": 19, "c": 1, "up": true, "g": "baby"}, {"n": 20, "c": 1, "up": true, "g": "baby"}, {"n": 21, "c": 1, "up": true, "g": "baby"}, {"n": 22, "c": 1, "up": true, "g": "baby"}, {"n": 23, "c": 1, "up": true, "g": "baby"}, {"n": 24, "c": 1, "up": true, "g": "baby"}, {"n": 25, "c": 1, "up": true, "g": "baby"}, {"n": 26, "c": 1, "up": true, "g": "baby"}, {"n": 27, "c": 1, "up": true, "g": "baby"}, {"n": 28, "c": 1, "up": true, "g": "baby"}, {"n": 29, "c": 1, "up": true, "g": "baby"}, {"n": 30, "c": 1, "up": true, "g": "baby"}, {"n": 31, "c": 1, "up": true, "g": "baby"}, {"n": 32, "c": 1, "up": true, "g": "baby"}, {"n": 33, "c": 1, "up": true, "g": "baby"}, {"n": 34, "c": 1, "up": true, "g": "baby"}, {"n": 35, "c": 1, "up": true, "g": "baby"}, {"n": 36, "c": 1, "up": true, "g": "baby"}, {"n": 37, "c": 1, "up": true, "g": "baby"}, {"n": 38, "c": 1, "up": false, "g": "baby"}, {"n": 39, "c": 1, "up": false, "g": "baby"}, {"n": 40, "c": 1, "up": false, "g": "baby"}, {"n": 41, "c": 1, "up": false, "g": "baby"}, {"n": 42, "c": 1, "up": false, "g": "baby"}, {"n": 43, "c": 1, "up": false, "g": "family"}, {"n": 44, "c": 1, "up": false, "g": "family"}, {"n": 45, "c": 1, "up": false, "g": "family"}, {"n": 46, "c": 1, "up": false, "g": "family"}, {"n": 47, "c": 1, "up": true, "g": "family"}, {"n": 48, "c": 1, "up": true, "g": "family"}, {"n": 49, "c": 1, "up": false, "g": "family"}, {"n": 50, "c": 1, "up": true, "g": "family"}, {"n": 51, "c": 1, "up": true, "g": "family"}, {"n": 52, "c": 1, "up": true, "g": "family"}, {"n": 53, "c": 1, "up": true, "g": "family"}, {"n": 54, "c": 1, "up": true, "g": "family"}, {"n": 55, "c": 1, "up": false, "g": "family"}, {"n": 56, "c": 1, "up": false, "g": "family"}, {"n": 57, "c": 1, "up": false, "g": "family"}, {"n": 58, "c": 1, "up": false, "g": "family"}, {"n": 59, "c": 1, "up": false, "g": "family"}, {"n": 60, "c": 1, "up": false, "g": "family"}, {"n": 61, "c": 1, "up": false, "g": "family"}, {"n": 62, "c": 1, "up": false, "g": "family"}, {"n": 63, "c": 1, "up": false, "g": "family"}, {"n": 64, "c": 1, "up": false, "g": "family"}, {"n": 65, "c": 1, "up": false, "g": "family"}, {"n": 66, "c": 1, "up": false, "g": "family"}, {"n": 67, "c": 1, "up": false, "g": "family"}, {"n": 68, "c": 1, "up": false, "g": "family"}, {"n": 69, "c": 1, "up": false, "g": "family"}, {"n": 70, "c": 1, "up": false, "g": "family"}, {"n": 71, "c": 1, "up": true, "g": "family"}, {"n": 72, "c": 1, "up": false, "g": "family"}, {"n": 73, "c": 1, "up": false, "g": "family"}, {"n": 74, "c": 1, "up": false, "g": "family"}, {"n": 75, "c": 1, "up": true, "g": "family"}, {"n": 76, "c": 1, "up": false, "g": "family"}, {"n": 77, "c": 1, "up": true, "g": "family"}, {"n": 78, "c": 1, "up": false, "g": "family"}, {"n": 79, "c": 1, "up": true, "g": "noam"}, {"n": 80, "c": 1, "up": true, "g": "noam"}, {"n": 81, "c": 1, "up": false, "g": "noam"}, {"n": 82, "c": 1, "up": true, "g": "noam"}, {"n": 83, "c": 1, "up": true, "g": "noam"}, {"n": 84, "c": 1, "up": true, "g": "purim"}, {"n": 85, "c": 1, "up": false, "g": "purim"}, {"n": 86, "c": 1, "up": false, "g": "kodesh"}, {"n": 87, "c": 1, "up": true, "g": "kodesh"}, {"n": 88, "c": 1, "up": false, "g": "trip"}, {"n": 89, "c": 1, "up": true, "g": "trip"}, {"n": 90, "c": 1, "up": true, "g": "trip"}, {"n": 91, "c": 1, "up": true, "g": "trip"}, {"n": 92, "c": 1, "up": true, "g": "trip"}, {"n": 93, "c": 1, "up": false, "g": "trip"}, {"n": 94, "c": 1, "up": false, "g": "trip"}, {"n": 95, "c": 1, "up": true, "g": "trip"}, {"n": 96, "c": 1, "up": true, "g": "trip"}, {"n": 97, "c": 1, "up": false, "g": "trip"}, {"n": 98, "c": 1, "up": false, "g": "trip"}, {"n": 99, "c": 1, "up": false, "g": "trip"}, {"n": 100, "c": 1, "up": false, "g": "trip"}, {"n": 101, "c": 1, "up": false, "g": "trip"}, {"n": 102, "c": 1, "up": true, "g": "trip"}, {"n": 103, "c": 1, "up": true, "g": "trip"}, {"n": 104, "c": 1, "up": false, "g": "trip"}, {"n": 105, "c": 1, "up": false, "g": "trip"}, {"n": 106, "c": 1, "up": false, "g": "water"}, {"n": 107, "c": 1, "up": false, "g": "water"}, {"n": 108, "c": 1, "up": true, "g": "water"}, {"n": 109, "c": 1, "up": true, "g": "water"}, {"n": 110, "c": 1, "up": true, "g": "water"}, {"n": 111, "c": 1, "up": true, "g": "water"}, {"n": 112, "c": 1, "up": false, "g": "play"}, {"n": 113, "c": 1, "up": false, "g": "play"}, {"n": 114, "c": 1, "up": true, "g": "play"}, {"n": 115, "c": 1, "up": false, "g": "play"}, {"n": 116, "c": 1, "up": true, "g": "play"}, {"n": 117, "c": 1, "up": false, "g": "play"}, {"n": 118, "c": 1, "up": false, "g": "play"}, {"n": 119, "c": 1, "up": false, "g": "play"}, {"n": 120, "c": 1, "up": false, "g": "play"}, {"n": 121, "c": 1, "up": false, "g": "play"}, {"n": 122, "c": 1, "up": false, "g": "play"}, {"n": 123, "c": 1, "up": false, "g": "other"}, {"n": 124, "c": 2, "up": false, "g": "family"}, {"n": 125, "c": 2, "up": true, "g": "family"}, {"n": 126, "c": 2, "up": false, "g": "family"}, {"n": 127, "c": 2, "up": false, "g": "family"}, {"n": 128, "c": 2, "up": false, "g": "family"}, {"n": 129, "c": 2, "up": false, "g": "family"}, {"n": 130, "c": 2, "up": false, "g": "family"}, {"n": 131, "c": 2, "up": false, "g": "family"}, {"n": 132, "c": 2, "up": false, "g": "family"}, {"n": 133, "c": 2, "up": false, "g": "family"}, {"n": 134, "c": 2, "up": false, "g": "family"}, {"n": 135, "c": 2, "up": true, "g": "family"}, {"n": 136, "c": 2, "up": true, "g": "family"}, {"n": 137, "c": 2, "up": false, "g": "family"}, {"n": 138, "c": 2, "up": false, "g": "family"}, {"n": 139, "c": 2, "up": true, "g": "family"}, {"n": 140, "c": 2, "up": false, "g": "family"}, {"n": 141, "c": 2, "up": false, "g": "family"}, {"n": 142, "c": 2, "up": true, "g": "family"}, {"n": 143, "c": 2, "up": false, "g": "family"}, {"n": 144, "c": 2, "up": false, "g": "family"}, {"n": 145, "c": 2, "up": false, "g": "family"}, {"n": 146, "c": 2, "up": false, "g": "family"}, {"n": 147, "c": 2, "up": false, "g": "family"}, {"n": 148, "c": 2, "up": false, "g": "family"}, {"n": 149, "c": 2, "up": false, "g": "family"}, {"n": 150, "c": 2, "up": true, "g": "family"}, {"n": 151, "c": 2, "up": false, "g": "family"}, {"n": 152, "c": 2, "up": false, "g": "family"}, {"n": 153, "c": 2, "up": true, "g": "family"}, {"n": 154, "c": 2, "up": false, "g": "family"}, {"n": 155, "c": 2, "up": false, "g": "family"}, {"n": 156, "c": 2, "up": false, "g": "family"}, {"n": 157, "c": 2, "up": true, "g": "family"}, {"n": 158, "c": 2, "up": true, "g": "family"}, {"n": 159, "c": 2, "up": false, "g": "family"}, {"n": 160, "c": 2, "up": false, "g": "family"}, {"n": 161, "c": 2, "up": false, "g": "family"}, {"n": 162, "c": 2, "up": true, "g": "family"}, {"n": 163, "c": 2, "up": true, "g": "family"}, {"n": 164, "c": 2, "up": false, "g": "family"}, {"n": 165, "c": 2, "up": true, "g": "family"}, {"n": 166, "c": 2, "up": false, "g": "family"}, {"n": 167, "c": 2, "up": false, "g": "family"}, {"n": 168, "c": 2, "up": true, "g": "family"}, {"n": 169, "c": 2, "up": false, "g": "family"}, {"n": 170, "c": 2, "up": false, "g": "family"}, {"n": 171, "c": 2, "up": false, "g": "family"}, {"n": 172, "c": 2, "up": false, "g": "family"}, {"n": 173, "c": 2, "up": true, "g": "family"}, {"n": 174, "c": 2, "up": false, "g": "family"}, {"n": 175, "c": 2, "up": false, "g": "family"}, {"n": 176, "c": 2, "up": false, "g": "family"}, {"n": 177, "c": 2, "up": false, "g": "family"}, {"n": 178, "c": 2, "up": false, "g": "noam"}, {"n": 179, "c": 2, "up": false, "g": "noam"}, {"n": 180, "c": 2, "up": false, "g": "noam"}, {"n": 181, "c": 2, "up": true, "g": "noam"}, {"n": 182, "c": 2, "up": true, "g": "noam"}, {"n": 183, "c": 2, "up": false, "g": "noam"}, {"n": 184, "c": 2, "up": true, "g": "noam"}, {"n": 185, "c": 2, "up": false, "g": "school"}, {"n": 186, "c": 2, "up": true, "g": "school"}, {"n": 187, "c": 2, "up": false, "g": "school"}, {"n": 188, "c": 2, "up": false, "g": "school"}, {"n": 189, "c": 2, "up": false, "g": "school"}, {"n": 190, "c": 2, "up": false, "g": "school"}, {"n": 191, "c": 2, "up": true, "g": "holiday"}, {"n": 192, "c": 2, "up": true, "g": "holiday"}, {"n": 193, "c": 2, "up": false, "g": "holiday"}, {"n": 194, "c": 2, "up": false, "g": "holiday"}, {"n": 195, "c": 2, "up": false, "g": "holiday"}, {"n": 196, "c": 2, "up": false, "g": "holiday"}, {"n": 197, "c": 2, "up": true, "g": "purim"}, {"n": 198, "c": 2, "up": false, "g": "purim"}, {"n": 199, "c": 2, "up": true, "g": "purim"}, {"n": 200, "c": 2, "up": true, "g": "purim"}, {"n": 201, "c": 2, "up": true, "g": "purim"}, {"n": 202, "c": 2, "up": false, "g": "purim"}, {"n": 203, "c": 2, "up": true, "g": "purim"}, {"n": 204, "c": 2, "up": true, "g": "purim"}, {"n": 205, "c": 2, "up": false, "g": "purim"}, {"n": 206, "c": 2, "up": false, "g": "purim"}, {"n": 207, "c": 2, "up": false, "g": "purim"}, {"n": 208, "c": 2, "up": false, "g": "kodesh"}, {"n": 209, "c": 2, "up": false, "g": "kodesh"}, {"n": 210, "c": 2, "up": true, "g": "kodesh"}, {"n": 211, "c": 2, "up": true, "g": "kodesh"}, {"n": 212, "c": 2, "up": true, "g": "kodesh"}, {"n": 213, "c": 2, "up": true, "g": "kodesh"}, {"n": 214, "c": 2, "up": true, "g": "kodesh"}, {"n": 215, "c": 2, "up": false, "g": "kodesh"}, {"n": 216, "c": 2, "up": false, "g": "kodesh"}, {"n": 217, "c": 2, "up": false, "g": "kodesh"}, {"n": 218, "c": 2, "up": false, "g": "kodesh"}, {"n": 219, "c": 2, "up": true, "g": "kodesh"}, {"n": 220, "c": 2, "up": true, "g": "trip"}, {"n": 221, "c": 2, "up": false, "g": "trip"}, {"n": 222, "c": 2, "up": false, "g": "trip"}, {"n": 223, "c": 2, "up": false, "g": "trip"}, {"n": 224, "c": 2, "up": true, "g": "trip"}, {"n": 225, "c": 2, "up": false, "g": "trip"}, {"n": 226, "c": 2, "up": false, "g": "trip"}, {"n": 227, "c": 2, "up": false, "g": "trip"}, {"n": 228, "c": 2, "up": false, "g": "trip"}, {"n": 229, "c": 2, "up": false, "g": "trip"}, {"n": 230, "c": 2, "up": false, "g": "trip"}, {"n": 231, "c": 2, "up": false, "g": "trip"}, {"n": 232, "c": 2, "up": false, "g": "trip"}, {"n": 233, "c": 2, "up": true, "g": "trip"}, {"n": 234, "c": 2, "up": false, "g": "trip"}, {"n": 235, "c": 2, "up": true, "g": "trip"}, {"n": 236, "c": 2, "up": false, "g": "trip"}, {"n": 237, "c": 2, "up": false, "g": "trip"}, {"n": 238, "c": 2, "up": false, "g": "trip"}, {"n": 239, "c": 2, "up": false, "g": "trip"}, {"n": 240, "c": 2, "up": false, "g": "trip"}, {"n": 241, "c": 2, "up": false, "g": "trip"}, {"n": 242, "c": 2, "up": false, "g": "trip"}, {"n": 243, "c": 2, "up": false, "g": "trip"}, {"n": 244, "c": 2, "up": false, "g": "trip"}, {"n": 245, "c": 2, "up": false, "g": "trip"}, {"n": 246, "c": 2, "up": true, "g": "water"}, {"n": 247, "c": 2, "up": false, "g": "water"}, {"n": 248, "c": 2, "up": false, "g": "water"}, {"n": 249, "c": 2, "up": false, "g": "water"}, {"n": 250, "c": 2, "up": false, "g": "water"}, {"n": 251, "c": 2, "up": false, "g": "water"}, {"n": 252, "c": 2, "up": false, "g": "water"}, {"n": 253, "c": 2, "up": false, "g": "water"}, {"n": 254, "c": 2, "up": true, "g": "play"}, {"n": 255, "c": 2, "up": true, "g": "play"}, {"n": 256, "c": 2, "up": false, "g": "play"}, {"n": 257, "c": 2, "up": false, "g": "play"}, {"n": 258, "c": 2, "up": true, "g": "play"}, {"n": 259, "c": 2, "up": false, "g": "play"}, {"n": 260, "c": 2, "up": true, "g": "play"}, {"n": 261, "c": 2, "up": true, "g": "play"}, {"n": 262, "c": 2, "up": false, "g": "play"}, {"n": 263, "c": 2, "up": false, "g": "play"}, {"n": 264, "c": 2, "up": false, "g": "play"}, {"n": 265, "c": 2, "up": true, "g": "play"}, {"n": 266, "c": 2, "up": false, "g": "play"}, {"n": 267, "c": 3, "up": false, "g": "family"}, {"n": 268, "c": 3, "up": false, "g": "family"}, {"n": 269, "c": 3, "up": false, "g": "family"}, {"n": 270, "c": 3, "up": true, "g": "family"}, {"n": 271, "c": 3, "up": false, "g": "family"}, {"n": 272, "c": 3, "up": false, "g": "family"}, {"n": 273, "c": 3, "up": true, "g": "family"}, {"n": 274, "c": 3, "up": false, "g": "family"}, {"n": 275, "c": 3, "up": false, "g": "family"}, {"n": 276, "c": 3, "up": true, "g": "family"}, {"n": 277, "c": 3, "up": true, "g": "family"}, {"n": 278, "c": 3, "up": false, "g": "family"}, {"n": 279, "c": 3, "up": false, "g": "family"}, {"n": 280, "c": 3, "up": false, "g": "family"}, {"n": 281, "c": 3, "up": false, "g": "family"}, {"n": 282, "c": 3, "up": false, "g": "family"}, {"n": 283, "c": 3, "up": true, "g": "family"}, {"n": 284, "c": 3, "up": false, "g": "family"}, {"n": 285, "c": 3, "up": false, "g": "family"}, {"n": 286, "c": 3, "up": false, "g": "family"}, {"n": 287, "c": 3, "up": false, "g": "family"}, {"n": 288, "c": 3, "up": false, "g": "family"}, {"n": 289, "c": 3, "up": false, "g": "family"}, {"n": 290, "c": 3, "up": true, "g": "family"}, {"n": 291, "c": 3, "up": false, "g": "family"}, {"n": 292, "c": 3, "up": true, "g": "family"}, {"n": 293, "c": 3, "up": false, "g": "family"}, {"n": 294, "c": 3, "up": true, "g": "family"}, {"n": 295, "c": 3, "up": false, "g": "family"}, {"n": 296, "c": 3, "up": false, "g": "family"}, {"n": 297, "c": 3, "up": false, "g": "family"}, {"n": 298, "c": 3, "up": false, "g": "family"}, {"n": 299, "c": 3, "up": true, "g": "family"}, {"n": 300, "c": 3, "up": false, "g": "family"}, {"n": 301, "c": 3, "up": true, "g": "family"}, {"n": 302, "c": 3, "up": false, "g": "family"}, {"n": 303, "c": 3, "up": true, "g": "family"}, {"n": 304, "c": 3, "up": true, "g": "family"}, {"n": 305, "c": 3, "up": false, "g": "family"}, {"n": 306, "c": 3, "up": true, "g": "family"}, {"n": 307, "c": 3, "up": true, "g": "family"}, {"n": 308, "c": 3, "up": false, "g": "family"}, {"n": 309, "c": 3, "up": true, "g": "family"}, {"n": 310, "c": 3, "up": false, "g": "family"}, {"n": 311, "c": 3, "up": false, "g": "family"}, {"n": 312, "c": 3, "up": false, "g": "family"}, {"n": 313, "c": 3, "up": false, "g": "family"}, {"n": 314, "c": 3, "up": false, "g": "family"}, {"n": 315, "c": 3, "up": true, "g": "family"}, {"n": 316, "c": 3, "up": true, "g": "family"}, {"n": 317, "c": 3, "up": false, "g": "family"}, {"n": 318, "c": 3, "up": false, "g": "family"}, {"n": 319, "c": 3, "up": false, "g": "family"}, {"n": 320, "c": 3, "up": false, "g": "family"}, {"n": 321, "c": 3, "up": false, "g": "family"}, {"n": 322, "c": 3, "up": false, "g": "family"}, {"n": 323, "c": 3, "up": false, "g": "family"}, {"n": 324, "c": 3, "up": false, "g": "family"}, {"n": 325, "c": 3, "up": false, "g": "family"}, {"n": 326, "c": 3, "up": false, "g": "family"}, {"n": 327, "c": 3, "up": false, "g": "family"}, {"n": 328, "c": 3, "up": false, "g": "family"}, {"n": 329, "c": 3, "up": true, "g": "family"}, {"n": 330, "c": 3, "up": true, "g": "family"}, {"n": 331, "c": 3, "up": true, "g": "family"}, {"n": 332, "c": 3, "up": false, "g": "family"}, {"n": 333, "c": 3, "up": false, "g": "family"}, {"n": 334, "c": 3, "up": false, "g": "family"}, {"n": 335, "c": 3, "up": false, "g": "family"}, {"n": 336, "c": 3, "up": false, "g": "family"}, {"n": 337, "c": 3, "up": true, "g": "family"}, {"n": 338, "c": 3, "up": false, "g": "family"}, {"n": 339, "c": 3, "up": false, "g": "family"}, {"n": 340, "c": 3, "up": false, "g": "family"}, {"n": 341, "c": 3, "up": true, "g": "family"}, {"n": 342, "c": 3, "up": true, "g": "family"}, {"n": 343, "c": 3, "up": true, "g": "family"}, {"n": 344, "c": 3, "up": false, "g": "family"}, {"n": 345, "c": 3, "up": false, "g": "family"}, {"n": 346, "c": 3, "up": false, "g": "family"}, {"n": 347, "c": 3, "up": false, "g": "family"}, {"n": 348, "c": 3, "up": false, "g": "family"}, {"n": 349, "c": 3, "up": true, "g": "family"}, {"n": 350, "c": 3, "up": true, "g": "family"}, {"n": 351, "c": 3, "up": false, "g": "family"}, {"n": 352, "c": 3, "up": false, "g": "family"}, {"n": 353, "c": 3, "up": false, "g": "family"}, {"n": 354, "c": 3, "up": false, "g": "family"}, {"n": 355, "c": 3, "up": true, "g": "family"}, {"n": 356, "c": 3, "up": true, "g": "family"}, {"n": 357, "c": 3, "up": true, "g": "family"}, {"n": 358, "c": 3, "up": true, "g": "family"}, {"n": 359, "c": 3, "up": false, "g": "family"}, {"n": 360, "c": 3, "up": false, "g": "family"}, {"n": 361, "c": 3, "up": false, "g": "family"}, {"n": 362, "c": 3, "up": true, "g": "family"}, {"n": 363, "c": 3, "up": false, "g": "family"}, {"n": 364, "c": 3, "up": true, "g": "family"}, {"n": 365, "c": 3, "up": false, "g": "family"}, {"n": 366, "c": 3, "up": false, "g": "family"}, {"n": 367, "c": 3, "up": false, "g": "family"}, {"n": 368, "c": 3, "up": false, "g": "family"}, {"n": 369, "c": 3, "up": false, "g": "family"}, {"n": 370, "c": 3, "up": false, "g": "family"}, {"n": 371, "c": 3, "up": false, "g": "family"}, {"n": 372, "c": 3, "up": false, "g": "family"}, {"n": 373, "c": 3, "up": false, "g": "family"}, {"n": 374, "c": 3, "up": false, "g": "family"}, {"n": 375, "c": 3, "up": false, "g": "family"}, {"n": 376, "c": 3, "up": false, "g": "family"}, {"n": 377, "c": 3, "up": false, "g": "family"}, {"n": 378, "c": 3, "up": false, "g": "family"}, {"n": 379, "c": 3, "up": false, "g": "family"}, {"n": 380, "c": 3, "up": true, "g": "family"}, {"n": 381, "c": 3, "up": true, "g": "family"}, {"n": 382, "c": 3, "up": true, "g": "family"}, {"n": 383, "c": 3, "up": false, "g": "family"}, {"n": 384, "c": 3, "up": true, "g": "family"}, {"n": 385, "c": 3, "up": true, "g": "noam"}, {"n": 386, "c": 3, "up": true, "g": "noam"}, {"n": 387, "c": 3, "up": false, "g": "noam"}, {"n": 388, "c": 3, "up": true, "g": "noam"}, {"n": 389, "c": 3, "up": false, "g": "noam"}, {"n": 390, "c": 3, "up": false, "g": "noam"}, {"n": 391, "c": 3, "up": false, "g": "noam"}, {"n": 392, "c": 3, "up": true, "g": "noam"}, {"n": 393, "c": 3, "up": true, "g": "noam"}, {"n": 394, "c": 3, "up": true, "g": "noam"}, {"n": 395, "c": 3, "up": false, "g": "noam"}, {"n": 396, "c": 3, "up": true, "g": "noam"}, {"n": 397, "c": 3, "up": false, "g": "noam"}, {"n": 398, "c": 3, "up": true, "g": "noam"}, {"n": 399, "c": 3, "up": true, "g": "noam"}, {"n": 400, "c": 3, "up": false, "g": "school"}, {"n": 401, "c": 3, "up": false, "g": "school"}, {"n": 402, "c": 3, "up": true, "g": "school"}, {"n": 403, "c": 3, "up": false, "g": "school"}, {"n": 404, "c": 3, "up": false, "g": "school"}, {"n": 405, "c": 3, "up": true, "g": "school"}, {"n": 406, "c": 3, "up": true, "g": "school"}, {"n": 407, "c": 3, "up": false, "g": "holiday"}, {"n": 408, "c": 3, "up": false, "g": "holiday"}, {"n": 409, "c": 3, "up": false, "g": "holiday"}, {"n": 410, "c": 3, "up": false, "g": "holiday"}, {"n": 411, "c": 3, "up": true, "g": "holiday"}, {"n": 412, "c": 3, "up": false, "g": "holiday"}, {"n": 413, "c": 3, "up": false, "g": "holiday"}, {"n": 414, "c": 3, "up": false, "g": "holiday"}, {"n": 415, "c": 3, "up": false, "g": "holiday"}, {"n": 416, "c": 3, "up": false, "g": "holiday"}, {"n": 417, "c": 3, "up": false, "g": "holiday"}, {"n": 418, "c": 3, "up": false, "g": "holiday"}, {"n": 419, "c": 3, "up": false, "g": "holiday"}, {"n": 420, "c": 3, "up": true, "g": "purim"}, {"n": 421, "c": 3, "up": false, "g": "purim"}, {"n": 422, "c": 3, "up": false, "g": "purim"}, {"n": 423, "c": 3, "up": true, "g": "purim"}, {"n": 424, "c": 3, "up": true, "g": "purim"}, {"n": 425, "c": 3, "up": true, "g": "purim"}, {"n": 426, "c": 3, "up": true, "g": "purim"}, {"n": 427, "c": 3, "up": false, "g": "purim"}, {"n": 428, "c": 3, "up": false, "g": "purim"}, {"n": 429, "c": 3, "up": true, "g": "purim"}, {"n": 430, "c": 3, "up": true, "g": "kodesh"}, {"n": 431, "c": 3, "up": false, "g": "kodesh"}, {"n": 432, "c": 3, "up": false, "g": "kodesh"}, {"n": 433, "c": 3, "up": true, "g": "kodesh"}, {"n": 434, "c": 3, "up": false, "g": "trip"}, {"n": 435, "c": 3, "up": false, "g": "trip"}, {"n": 436, "c": 3, "up": false, "g": "trip"}, {"n": 437, "c": 3, "up": true, "g": "trip"}, {"n": 438, "c": 3, "up": false, "g": "trip"}, {"n": 439, "c": 3, "up": false, "g": "trip"}, {"n": 440, "c": 3, "up": false, "g": "trip"}, {"n": 441, "c": 3, "up": true, "g": "trip"}, {"n": 442, "c": 3, "up": false, "g": "trip"}, {"n": 443, "c": 3, "up": false, "g": "trip"}, {"n": 444, "c": 3, "up": true, "g": "trip"}, {"n": 445, "c": 3, "up": true, "g": "trip"}, {"n": 446, "c": 3, "up": true, "g": "trip"}, {"n": 447, "c": 3, "up": false, "g": "trip"}, {"n": 448, "c": 3, "up": false, "g": "trip"}, {"n": 449, "c": 3, "up": false, "g": "trip"}, {"n": 450, "c": 3, "up": false, "g": "trip"}, {"n": 451, "c": 3, "up": false, "g": "trip"}, {"n": 452, "c": 3, "up": true, "g": "trip"}, {"n": 453, "c": 3, "up": false, "g": "trip"}, {"n": 454, "c": 3, "up": false, "g": "trip"}, {"n": 455, "c": 3, "up": true, "g": "trip"}, {"n": 456, "c": 3, "up": false, "g": "trip"}, {"n": 457, "c": 3, "up": false, "g": "trip"}, {"n": 458, "c": 3, "up": false, "g": "trip"}, {"n": 459, "c": 3, "up": false, "g": "trip"}, {"n": 460, "c": 3, "up": true, "g": "trip"}, {"n": 461, "c": 3, "up": false, "g": "trip"}, {"n": 462, "c": 3, "up": false, "g": "trip"}, {"n": 463, "c": 3, "up": true, "g": "trip"}, {"n": 464, "c": 3, "up": false, "g": "trip"}, {"n": 465, "c": 3, "up": false, "g": "trip"}, {"n": 466, "c": 3, "up": true, "g": "water"}, {"n": 467, "c": 3, "up": false, "g": "water"}, {"n": 468, "c": 3, "up": false, "g": "water"}, {"n": 469, "c": 3, "up": false, "g": "water"}, {"n": 470, "c": 3, "up": false, "g": "water"}, {"n": 471, "c": 3, "up": false, "g": "water"}, {"n": 472, "c": 3, "up": true, "g": "water"}, {"n": 473, "c": 3, "up": false, "g": "play"}, {"n": 474, "c": 3, "up": false, "g": "play"}, {"n": 475, "c": 3, "up": false, "g": "play"}, {"n": 476, "c": 3, "up": false, "g": "play"}, {"n": 477, "c": 3, "up": false, "g": "play"}, {"n": 478, "c": 3, "up": true, "g": "play"}, {"n": 479, "c": 3, "up": true, "g": "play"}, {"n": 480, "c": 3, "up": true, "g": "play"}, {"n": 481, "c": 3, "up": false, "g": "play"}, {"n": 482, "c": 3, "up": true, "g": "play"}, {"n": 483, "c": 3, "up": false, "g": "play"}, {"n": 484, "c": 3, "up": false, "g": "play"}, {"n": 485, "c": 3, "up": false, "g": "play"}, {"n": 486, "c": 3, "up": false, "g": "play"}, {"n": 487, "c": 3, "up": false, "g": "play"}, {"n": 488, "c": 3, "up": false, "g": "play"}, {"n": 489, "c": 3, "up": false, "g": "play"}, {"n": 490, "c": 3, "up": true, "g": "play"}, {"n": 491, "c": 3, "up": false, "g": "play"}, {"n": 492, "c": 3, "up": true, "g": "play"}, {"n": 493, "c": 3, "up": false, "g": "play"}, {"n": 494, "c": 3, "up": false, "g": "play"}, {"n": 495, "c": 3, "up": false, "g": "play"}, {"n": 496, "c": 3, "up": true, "g": "play"}, {"n": 497, "c": 3, "up": true, "g": "play"}, {"n": 498, "c": 3, "up": false, "g": "friends"}, {"n": 499, "c": 3, "up": true, "g": "friends"}, {"n": 500, "c": 3, "up": true, "g": "friends"}, {"n": 501, "c": 3, "up": false, "g": "friends"}, {"n": 502, "c": 3, "up": false, "g": "friends"}, {"n": 503, "c": 3, "up": false, "g": "friends"}, {"n": 504, "c": 3, "up": true, "g": "friends"}, {"n": 505, "c": 3, "up": true, "g": "other"}, {"n": 506, "c": 3, "up": false, "g": "other"}, {"n": 507, "c": 3, "up": false, "g": "other"}, {"n": 508, "c": 4, "up": false, "g": "family"}, {"n": 509, "c": 4, "up": false, "g": "family"}, {"n": 510, "c": 4, "up": true, "g": "family"}, {"n": 511, "c": 4, "up": true, "g": "family"}, {"n": 512, "c": 4, "up": false, "g": "family"}, {"n": 513, "c": 4, "up": false, "g": "family"}, {"n": 514, "c": 4, "up": false, "g": "family"}, {"n": 515, "c": 4, "up": false, "g": "family"}, {"n": 516, "c": 4, "up": true, "g": "family"}, {"n": 517, "c": 4, "up": true, "g": "family"}, {"n": 518, "c": 4, "up": false, "g": "family"}, {"n": 519, "c": 4, "up": true, "g": "family"}, {"n": 520, "c": 4, "up": true, "g": "family"}, {"n": 521, "c": 4, "up": true, "g": "family"}, {"n": 522, "c": 4, "up": false, "g": "family"}, {"n": 523, "c": 4, "up": true, "g": "family"}, {"n": 524, "c": 4, "up": false, "g": "family"}, {"n": 525, "c": 4, "up": false, "g": "family"}, {"n": 526, "c": 4, "up": true, "g": "family"}, {"n": 527, "c": 4, "up": false, "g": "family"}, {"n": 528, "c": 4, "up": true, "g": "family"}, {"n": 529, "c": 4, "up": true, "g": "family"}, {"n": 530, "c": 4, "up": false, "g": "family"}, {"n": 531, "c": 4, "up": true, "g": "family"}, {"n": 532, "c": 4, "up": false, "g": "family"}, {"n": 533, "c": 4, "up": false, "g": "family"}, {"n": 534, "c": 4, "up": true, "g": "family"}, {"n": 535, "c": 4, "up": false, "g": "family"}, {"n": 536, "c": 4, "up": false, "g": "family"}, {"n": 537, "c": 4, "up": true, "g": "family"}, {"n": 538, "c": 4, "up": true, "g": "family"}, {"n": 539, "c": 4, "up": true, "g": "family"}, {"n": 540, "c": 4, "up": false, "g": "noam"}, {"n": 541, "c": 4, "up": true, "g": "noam"}, {"n": 542, "c": 4, "up": true, "g": "noam"}, {"n": 543, "c": 4, "up": true, "g": "noam"}, {"n": 544, "c": 4, "up": true, "g": "noam"}, {"n": 545, "c": 4, "up": false, "g": "school"}, {"n": 546, "c": 4, "up": false, "g": "school"}, {"n": 547, "c": 4, "up": false, "g": "school"}, {"n": 548, "c": 4, "up": true, "g": "school"}, {"n": 549, "c": 4, "up": false, "g": "school"}, {"n": 550, "c": 4, "up": false, "g": "school"}, {"n": 551, "c": 4, "up": true, "g": "school"}, {"n": 552, "c": 4, "up": false, "g": "school"}, {"n": 553, "c": 4, "up": true, "g": "school"}, {"n": 554, "c": 4, "up": false, "g": "holiday"}, {"n": 555, "c": 4, "up": true, "g": "holiday"}, {"n": 556, "c": 4, "up": false, "g": "holiday"}, {"n": 557, "c": 4, "up": true, "g": "holiday"}, {"n": 558, "c": 4, "up": true, "g": "purim"}, {"n": 559, "c": 4, "up": true, "g": "purim"}, {"n": 560, "c": 4, "up": false, "g": "kodesh"}, {"n": 561, "c": 4, "up": false, "g": "kodesh"}, {"n": 562, "c": 4, "up": false, "g": "kodesh"}, {"n": 563, "c": 4, "up": false, "g": "kodesh"}, {"n": 564, "c": 4, "up": false, "g": "kodesh"}, {"n": 565, "c": 4, "up": false, "g": "kodesh"}, {"n": 566, "c": 4, "up": true, "g": "kodesh"}, {"n": 567, "c": 4, "up": false, "g": "kodesh"}, {"n": 568, "c": 4, "up": true, "g": "kodesh"}, {"n": 569, "c": 4, "up": true, "g": "kodesh"}, {"n": 570, "c": 4, "up": true, "g": "kodesh"}, {"n": 571, "c": 4, "up": true, "g": "kodesh"}, {"n": 572, "c": 4, "up": true, "g": "kodesh"}, {"n": 573, "c": 4, "up": true, "g": "kodesh"}, {"n": 574, "c": 4, "up": true, "g": "kodesh"}, {"n": 575, "c": 4, "up": true, "g": "kodesh"}, {"n": 576, "c": 4, "up": true, "g": "kodesh"}, {"n": 577, "c": 4, "up": true, "g": "kodesh"}, {"n": 578, "c": 4, "up": true, "g": "kodesh"}, {"n": 579, "c": 4, "up": true, "g": "kodesh"}, {"n": 580, "c": 4, "up": true, "g": "kodesh"}, {"n": 581, "c": 4, "up": true, "g": "kodesh"}, {"n": 582, "c": 4, "up": true, "g": "kodesh"}, {"n": 583, "c": 4, "up": true, "g": "kodesh"}, {"n": 584, "c": 4, "up": true, "g": "kodesh"}, {"n": 585, "c": 4, "up": true, "g": "kodesh"}, {"n": 586, "c": 4, "up": false, "g": "kodesh"}, {"n": 587, "c": 4, "up": false, "g": "kodesh"}, {"n": 588, "c": 4, "up": true, "g": "trip"}, {"n": 589, "c": 4, "up": false, "g": "trip"}, {"n": 590, "c": 4, "up": false, "g": "trip"}, {"n": 591, "c": 4, "up": false, "g": "trip"}, {"n": 592, "c": 4, "up": false, "g": "trip"}, {"n": 593, "c": 4, "up": false, "g": "trip"}, {"n": 594, "c": 4, "up": false, "g": "trip"}, {"n": 595, "c": 4, "up": false, "g": "trip"}, {"n": 596, "c": 4, "up": false, "g": "trip"}, {"n": 597, "c": 4, "up": false, "g": "water"}, {"n": 598, "c": 4, "up": true, "g": "water"}, {"n": 599, "c": 4, "up": false, "g": "water"}, {"n": 600, "c": 4, "up": false, "g": "water"}, {"n": 601, "c": 4, "up": false, "g": "water"}, {"n": 602, "c": 4, "up": true, "g": "water"}, {"n": 603, "c": 4, "up": true, "g": "water"}, {"n": 604, "c": 4, "up": false, "g": "water"}, {"n": 605, "c": 4, "up": true, "g": "water"}, {"n": 606, "c": 4, "up": true, "g": "water"}, {"n": 607, "c": 4, "up": false, "g": "play"}, {"n": 608, "c": 4, "up": true, "g": "play"}, {"n": 609, "c": 4, "up": true, "g": "play"}, {"n": 610, "c": 4, "up": false, "g": "play"}, {"n": 611, "c": 4, "up": true, "g": "friends"}, {"n": 612, "c": 4, "up": true, "g": "other"}, {"n": 613, "c": 4, "up": true, "g": "other"}, {"n": 614, "c": 4, "up": true, "g": "other"}, {"n": 615, "c": 4, "up": true, "g": "other"}], "chapters": [{"c": 1, "title": "נולד", "years": "2013 עד 2016", "suggest": 22, "groups": [{"k": "baby", "title": "תינוק", "count": 42}, {"k": "family", "title": "עם המשפחה", "count": 36}, {"k": "noam", "title": "רגעים שלו", "count": 5}, {"k": "purim", "title": "פורים ותחפושות", "count": 2}, {"k": "kodesh", "title": "תורה ותפילה", "count": 2}, {"k": "trip", "title": "טיולים ובילויים", "count": 18}, {"k": "water", "title": "ים ומים", "count": 6}, {"k": "play", "title": "משחק ותחביבים", "count": 11}, {"k": "other", "title": "עוד רגעים", "count": 1}]}, {"c": 2, "title": "גן", "years": "2016 עד 2019", "suggest": 26, "groups": [{"k": "family", "title": "עם המשפחה", "count": 54}, {"k": "noam", "title": "רגעים שלו", "count": 7}, {"k": "school", "title": "גן, בית ספר וישיבה", "count": 6}, {"k": "holiday", "title": "חגים ושבת", "count": 6}, {"k": "purim", "title": "פורים ותחפושות", "count": 11}, {"k": "kodesh", "title": "תורה ותפילה", "count": 12}, {"k": "trip", "title": "טיולים ובילויים", "count": 26}, {"k": "water", "title": "ים ומים", "count": 8}, {"k": "play", "title": "משחק ותחביבים", "count": 13}]}, {"c": 3, "title": "בית ספר", "years": "2019 עד 2025", "suggest": 43, "groups": [{"k": "family", "title": "עם המשפחה", "count": 118}, {"k": "noam", "title": "רגעים שלו", "count": 15}, {"k": "school", "title": "גן, בית ספר וישיבה", "count": 7}, {"k": "holiday", "title": "חגים ושבת", "count": 13}, {"k": "purim", "title": "פורים ותחפושות", "count": 10}, {"k": "kodesh", "title": "תורה ותפילה", "count": 4}, {"k": "trip", "title": "טיולים ובילויים", "count": 32}, {"k": "water", "title": "ים ומים", "count": 7}, {"k": "play", "title": "משחק ותחביבים", "count": 25}, {"k": "friends", "title": "חברים", "count": 7}, {"k": "other", "title": "עוד רגעים", "count": 3}]}, {"c": 4, "title": "ישיבה", "years": "2025 עד 2026", "suggest": 19, "groups": [{"k": "family", "title": "עם המשפחה", "count": 32}, {"k": "noam", "title": "רגעים שלו", "count": 5}, {"k": "school", "title": "גן, בית ספר וישיבה", "count": 9}, {"k": "holiday", "title": "חגים ושבת", "count": 4}, {"k": "purim", "title": "פורים ותחפושות", "count": 2}, {"k": "kodesh", "title": "תורה ותפילה", "count": 28}, {"k": "trip", "title": "טיולים ובילויים", "count": 9}, {"k": "water", "title": "ים ומים", "count": 10}, {"k": "play", "title": "משחק ותחביבים", "count": 4}, {"k": "friends", "title": "חברים", "count": 1}, {"k": "other", "title": "עוד רגעים", "count": 4}]}], "target": 110, "phone": "972527246200", "subject": "נועם", "fixed": 48.0, "per": 2.13, "opening": 8, "minutes": 4.5, "id": "44eef2", "key": "pick-noam-44eef2", "paths": {"title": "13 דרכי נועם", "intro": "לכל דרך בחרנו חמש תמונות. בחרו אחת לכל דרך. מהתמונה שתבחרו נכין תמונה מעוצבת לאותה דרך, והיא תיכנס לסרט. אם אף אחת מהחמש לא מתאימה, אפשר לבחור לדרך כל תמונה אחרת מהדף, או לסמן שתשלחו לנו תמונה משלכם.", "ways": [{"w": 1, "key": "torah", "title": "דרך התורה", "emoji": "📚", "note": "", "cands": [{"img": "p/01-1.jpg", "big": "p/01-1b.jpg", "clip": false}, {"img": "p/01-2.jpg", "big": "p/01-2b.jpg", "clip": false}, {"img": "p/01-3.jpg", "big": "p/01-3b.jpg", "clip": false}, {"img": "p/01-4.jpg", "big": "p/01-4b.jpg", "clip": false}, {"img": "p/01-5.jpg", "big": "p/01-5b.jpg", "clip": true}]}, {"w": 2, "key": "chesed", "title": "דרך החסד והנתינה", "emoji": "🤲", "note": "כאן מתאימה תמונה של התנדבות, נתינה או עזרה לאחרים. אם אין כזו בין האפשרויות, אפשר לבחור כל תמונה אחרת מהדף, או לשלוח לנו תמונה משלכם.", "cands": [{"img": "p/02-1.jpg", "big": "p/02-1b.jpg", "clip": false}, {"img": "p/02-2.jpg", "big": "p/02-2b.jpg", "clip": false}, {"img": "p/02-3.jpg", "big": "p/02-3b.jpg", "clip": false}, {"img": "p/02-4.jpg", "big": "p/02-4b.jpg", "clip": false}, {"img": "p/02-5.jpg", "big": "p/02-5b.jpg", "clip": false}]}, {"w": 3, "key": "derech_eretz", "title": "דרך ארץ", "emoji": "🌿", "note": "", "cands": [{"img": "p/03-1.jpg", "big": "p/03-1b.jpg", "clip": false}, {"img": "p/03-2.jpg", "big": "p/03-2b.jpg", "clip": false}, {"img": "p/03-3.jpg", "big": "p/03-3b.jpg", "clip": false}, {"img": "p/03-4.jpg", "big": "p/03-4b.jpg", "clip": false}, {"img": "p/03-5.jpg", "big": "p/03-5b.jpg", "clip": true}]}, {"w": 4, "key": "avot", "title": "דרך האבות", "emoji": "📜", "note": "", "cands": [{"img": "p/04-1.jpg", "big": "p/04-1b.jpg", "clip": true}, {"img": "p/04-2.jpg", "big": "p/04-2b.jpg", "clip": false}, {"img": "p/04-3.jpg", "big": "p/04-3b.jpg", "clip": false}, {"img": "p/04-4.jpg", "big": "p/04-4b.jpg", "clip": false}, {"img": "p/04-5.jpg", "big": "p/04-5b.jpg", "clip": false}]}, {"w": 5, "key": "chevra", "title": "דרך החברות", "emoji": "🫶", "note": "", "cands": [{"img": "p/05-1.jpg", "big": "p/05-1b.jpg", "clip": false}, {"img": "p/05-2.jpg", "big": "p/05-2b.jpg", "clip": false}, {"img": "p/05-3.jpg", "big": "p/05-3b.jpg", "clip": false}, {"img": "p/05-4.jpg", "big": "p/05-4b.jpg", "clip": false}, {"img": "p/05-5.jpg", "big": "p/05-5b.jpg", "clip": false}]}, {"w": 6, "key": "simcha", "title": "דרך השמחה", "emoji": "😊", "note": "", "cands": [{"img": "p/06-1.jpg", "big": "p/06-1b.jpg", "clip": false}, {"img": "p/06-2.jpg", "big": "p/06-2b.jpg", "clip": false}, {"img": "p/06-3.jpg", "big": "p/06-3b.jpg", "clip": false}, {"img": "p/06-4.jpg", "big": "p/06-4b.jpg", "clip": false}, {"img": "p/06-5.jpg", "big": "p/06-5b.jpg", "clip": true}]}, {"w": 7, "key": "gvura", "title": "דרך הגבורה", "emoji": "💪", "note": "כאן מתאימה תמונה של צבא, חיילים או ביקור פצועים. אם אין כזו בין האפשרויות, אפשר לבחור כל תמונה אחרת מהדף, או לשלוח לנו תמונה משלכם.", "cands": [{"img": "p/07-1.jpg", "big": "p/07-1b.jpg", "clip": false}, {"img": "p/07-2.jpg", "big": "p/07-2b.jpg", "clip": false}, {"img": "p/07-3.jpg", "big": "p/07-3b.jpg", "clip": false}, {"img": "p/07-4.jpg", "big": "p/07-4b.jpg", "clip": false}, {"img": "p/07-5.jpg", "big": "p/07-5b.jpg", "clip": true}]}, {"w": 8, "key": "emuna", "title": "דרך האמונה", "emoji": "🙏", "note": "", "cands": [{"img": "p/08-1.jpg", "big": "p/08-1b.jpg", "clip": false}, {"img": "p/08-2.jpg", "big": "p/08-2b.jpg", "clip": false}, {"img": "p/08-3.jpg", "big": "p/08-3b.jpg", "clip": false}, {"img": "p/08-4.jpg", "big": "p/08-4b.jpg", "clip": false}, {"img": "p/08-5.jpg", "big": "p/08-5b.jpg", "clip": false}]}, {"w": 9, "key": "emet", "title": "דרך האמת", "emoji": "✨", "note": "כאן מתאימה תמונה של התנדבות, יושר או עמידה במילה. אם אין כזו בין האפשרויות, אפשר לבחור כל תמונה אחרת מהדף, או לשלוח לנו תמונה משלכם.", "cands": [{"img": "p/09-1.jpg", "big": "p/09-1b.jpg", "clip": false}, {"img": "p/09-2.jpg", "big": "p/09-2b.jpg", "clip": false}, {"img": "p/09-3.jpg", "big": "p/09-3b.jpg", "clip": false}, {"img": "p/09-4.jpg", "big": "p/09-4b.jpg", "clip": false}, {"img": "p/09-5.jpg", "big": "p/09-5b.jpg", "clip": false}]}, {"w": 10, "key": "noam", "title": "דרך נועם, הדרך שלו", "emoji": "💚", "note": "", "cands": [{"img": "p/10-1.jpg", "big": "p/10-1b.jpg", "clip": false}, {"img": "p/10-2.jpg", "big": "p/10-2b.jpg", "clip": false}, {"img": "p/10-3.jpg", "big": "p/10-3b.jpg", "clip": false}, {"img": "p/10-4.jpg", "big": "p/10-4b.jpg", "clip": false}, {"img": "p/10-5.jpg", "big": "p/10-5b.jpg", "clip": true}]}, {"w": 11, "key": "am_aretz", "title": "דרך אהבת העם והארץ", "emoji": "🇮🇱", "note": "", "cands": [{"img": "p/11-1.jpg", "big": "p/11-1b.jpg", "clip": false}, {"img": "p/11-2.jpg", "big": "p/11-2b.jpg", "clip": false}, {"img": "p/11-3.jpg", "big": "p/11-3b.jpg", "clip": false}, {"img": "p/11-4.jpg", "big": "p/11-4b.jpg", "clip": false}, {"img": "p/11-5.jpg", "big": "p/11-5b.jpg", "clip": false}]}, {"w": 12, "key": "achrayut", "title": "דרך האחריות", "emoji": "🎯", "note": "", "cands": [{"img": "p/12-1.jpg", "big": "p/12-1b.jpg", "clip": false}, {"img": "p/12-2.jpg", "big": "p/12-2b.jpg", "clip": false}, {"img": "p/12-3.jpg", "big": "p/12-3b.jpg", "clip": false}, {"img": "p/12-4.jpg", "big": "p/12-4b.jpg", "clip": false}, {"img": "p/12-5.jpg", "big": "p/12-5b.jpg", "clip": true}]}, {"w": 13, "key": "mishpacha", "title": "דרך המשפחה", "emoji": "🏡", "note": "", "cands": [{"img": "p/13-1.jpg", "big": "p/13-1b.jpg", "clip": false}, {"img": "p/13-2.jpg", "big": "p/13-2b.jpg", "clip": false}, {"img": "p/13-3.jpg", "big": "p/13-3b.jpg", "clip": false}, {"img": "p/13-4.jpg", "big": "p/13-4b.jpg", "clip": false}, {"img": "p/13-5.jpg", "big": "p/13-5b.jpg", "clip": false}]}]}};
+const NL = String.fromCharCode(10);
+const pick = new Set();
+const ways = {};
+try { JSON.parse(localStorage.getItem(D.key) || "[]").forEach(n => pick.add(n)); } catch (e) {}
+try { Object.assign(ways, JSON.parse(localStorage.getItem(D.key + "-ways") || "{}")); } catch (e) {}
+const $ = id => document.getElementById(id);
+const el = (t, c, txt) => { const e = document.createElement(t); if (c) e.className = c; if (txt != null) e.textContent = txt; return e; };
+const mmss = s => Math.floor(s / 60) + ":" + String(Math.round(s % 60)).padStart(2, "0");
+const num3 = n => String(n).padStart(3, "0");
+$("t-target").textContent = D.target; $("b-target").textContent = D.target;
+
+function save() {
+  try { localStorage.setItem(D.key, JSON.stringify([...pick]));
+        localStorage.setItem(D.key + "-ways", JSON.stringify(ways)); } catch (e) {}
+}
+
+function tile(src, label, on, onPick, onZoom, extra) {
+  const box = el("div", "it"); box.dataset.on = on ? "1" : "0";
+  const b = el("button", "sel"); b.type = "button";
+  b.setAttribute("aria-label", label); b.setAttribute("aria-pressed", on);
+  const img = el("img"); img.src = src; img.alt = ""; img.loading = "lazy";
+  b.append(img); b.addEventListener("click", onPick);
+  const z = el("button", "zoom", "⤢"); z.type = "button"; z.setAttribute("aria-label", "הגדלה: " + label);
+  z.addEventListener("click", onZoom);
+  box.append(b, el("span", "heart", "❤"), z);
+  if (extra) extra(box);
+  return box;
+}
+function paint(box, on) {
+  box.dataset.on = on ? "1" : "0"; box.querySelector(".sel").setAttribute("aria-pressed", on);
+}
+
+const photoEntries = D.items.map(it => ({
+  id: "it-" + it.n, thumb: "t/" + num3(it.n) + ".jpg", big: "b/" + num3(it.n) + ".jpg",
+  info: () => { const ch = D.chapters.find(c => c.c === it.c); return (ch ? ch.title : "") + " · תמונה " + it.n; },
+  on: () => pick.has(it.n), toggle: () => toggle(it.n) }));
+let wayEntries = [];
+
+function renderWays() {
+  if (!D.paths) return;
+  $("intro2").hidden = false;
+  $("intro2").textContent = "בדף שני חלקים. למעלה בוחרים תמונה אחת לכל אחת מ-" + D.paths.ways.length +
+    " הדרכים. מתחת בוחרים את התמונות לסרט. בסוף שולחים הכול בהודעה אחת.";
+  const host = $("ways"); host.hidden = false; host.textContent = "";
+  const box = el("div", "ways-box");
+  box.append(el("h2", null, D.paths.title));
+  if (D.paths.intro) box.append(el("p", "wintro", D.paths.intro));
+  const cnt = el("p", "wcnt"); cnt.id = "w-cnt"; box.append(cnt);
+  wayEntries = [];
+  for (const w of D.paths.ways) {
+    const sec = el("div", "way"); sec.id = "way-" + w.w;
+    const h = el("h3"); h.append((w.emoji ? w.emoji + " " : "") + w.title);
+    const ok = el("span", "ok"); ok.id = "wok-" + w.w; h.append(ok);
+    sec.append(h);
+    if (w.note) sec.append(el("p", "wnote", w.note));
+    const row = el("div", "wrow");
+    w.cands.forEach((c, i) => {
+      const k = i + 1;
+      const entry = { id: "wc-" + w.w + "-" + k, thumb: c.img, big: c.big,
+        info: () => w.title + " · אפשרות " + k,
+        on: () => ways[w.w] === k, toggle: () => chooseWay(w.w, k) };
+      wayEntries.push(entry);
+      const at = wayEntries.length - 1;
+      const t = tile(c.img, w.title + ", אפשרות " + k, ways[w.w] === k,
+        () => chooseWay(w.w, k), () => openV(wayEntries, at),
+        b => { b.append(el("span", "letter", String(k))); if (c.clip) b.append(el("span", "tag", "מתוך סרטון")); });
+      t.id = entry.id; row.append(t);
+    });
+    const more = el("div", "wmore"); more.id = "wm-" + w.w;
+    sec.append(row, more); box.append(sec);
+  }
+  host.append(box);
+  D.paths.ways.forEach(paintMore);
+}
+
+// A way holds a candidate number (1..5), "p<photo number>" for any photo on the page,
+// or "send" when the family will send a photo of their own.
+const fromPage = v => typeof v === "string" && v[0] === "p" ? Number(v.slice(1)) : 0;
+function wayLabel(v) {
+  if (typeof v === "number") return "אפשרות " + v;
+  if (v === "send") return "נשלח תמונה משלנו";
+  if (fromPage(v)) return "תמונה " + fromPage(v);
+  return "";
+}
+function paintMore(w) {
+  const box = $("wm-" + w.w); if (!box) return;
+  box.textContent = "";
+  const v = ways[w.w], n = fromPage(v);
+  if (n || v === "send") {
+    const x = el("span", "wx");
+    if (n) { const img = el("img"); img.src = "t/" + num3(n) + ".jpg"; img.alt = ""; x.append(img); }
+    x.append("✓ " + (n ? "בחרתם את תמונה " + n + " מהדף" : "תשלחו לנו תמונה משלכם"));
+    const undo = el("button", "wbtn", "ביטול"); undo.type = "button";
+    undo.addEventListener("click", () => chooseWay(w.w, v));
+    box.append(x, undo);
+    return;
+  }
+  const a = el("button", "wbtn", "תמונה אחרת מהדף"); a.type = "button";
+  a.addEventListener("click", () => startAim(w));
+  const s = el("button", "wbtn", "נשלח תמונה משלנו"); s.type = "button";
+  s.addEventListener("click", () => chooseWay(w.w, "send"));
+  box.append(a, s);
+}
+
+function chooseWay(w, k) {
+  if (ways[w] === k) delete ways[w]; else ways[w] = k;
+  const way = D.paths.ways.find(x => x.w === w);
+  way.cands.forEach((c, i) => { const b = $("wc-" + w + "-" + (i + 1)); if (b) paint(b, ways[w] === i + 1); });
+  paintMore(way);
+  save(); tally(); repaintV();
+}
+
+let aim = null;
+function startAim(w) {
+  aim = w;
+  $("aim-t").textContent = "בוחרים תמונה ל" + w.title + ". לחצו על תמונה ברשימה.";
+  $("aim").hidden = false;
+  $("list").scrollIntoView({ block: "start" });
+}
+function endAim() { aim = null; $("aim").hidden = true; }
+$("aim-x").addEventListener("click", () => {
+  const w = aim; endAim(); if (w) $("way-" + w.w).scrollIntoView({ block: "start" }); });
+
+function render() {
+  renderWays();
+  const host = $("list"); host.textContent = "";
+  for (const ch of D.chapters) {
+    const sec = el("section");
+    const head = el("div", "chead");
+    head.append(el("h2", null, ch.title), el("span", "yrs", ch.years));
+    const cnt = el("span", "cnt"); cnt.id = "cnt-" + ch.c; head.append(cnt);
+    sec.append(head);
+    const mine = D.items.filter(i => i.c === ch.c);
+    const groups = ch.groups && ch.groups.length ? ch.groups : [{ k: "", title: "", count: mine.length }];
+    if (groups.length > 1) {
+      const toc = el("nav", "toc"); toc.setAttribute("aria-label", "נושאים: " + ch.title);
+      for (const g of groups) {
+        const a = el("a"); a.href = "#g-" + ch.c + "-" + g.k;
+        a.append(g.title, el("span", null, String(g.count))); toc.append(a);
+      }
+      sec.append(toc);
+    }
+    for (const g of groups) {
+      if (g.title) {
+        const h = el("h3", "gh"); h.id = "g-" + ch.c + "-" + g.k;
+        h.append(g.title, el("span", null, g.count + " תמונות")); sec.append(h);
+      }
+      const grid = el("div", "grid");
+      for (const it of mine.filter(i => !g.k || i.g === g.k)) {
+        const idx = D.items.indexOf(it);
+        const t = tile("t/" + num3(it.n) + ".jpg", "תמונה " + it.n, pick.has(it.n),
+          () => toggle(it.n), () => openV(photoEntries, idx));
+        t.id = "it-" + it.n; grid.append(t);
+      }
+      sec.append(grid);
+    }
+    host.append(sec);
+  }
+  tally();
+}
+
+function tally() {
+  const n = pick.size;
+  $("b-count").textContent = n;
+  const est = D.fixed + Math.max(0, n - D.opening) * D.per;
+  const cap = D.minutes * 60;
+  $("b-len").textContent = "אורך משוער " + mmss(est) + " מתוך " + mmss(cap);
+  $("meter-i").style.width = Math.min(100, 100 * est / cap) + "%";
+  $("meter").dataset.over = est > cap * 1.05 ? "1" : "0";
+  for (const ch of D.chapters) {
+    const c = D.items.filter(i => i.c === ch.c && pick.has(i.n)).length;
+    const node = $("cnt-" + ch.c);
+    node.textContent = "";
+    node.append("בחרתם ", el("b", null, String(c)), " · מומלץ כ-" + ch.suggest);
+  }
+  if (D.paths) {
+    const done = D.paths.ways.filter(w => ways[w.w]).length, all = D.paths.ways.length;
+    const bw = $("b-ways"); bw.hidden = false; bw.textContent = "";
+    bw.append("דרכים: ", el("b", null, done + " מתוך " + all));
+    $("w-cnt").textContent = "בחרתם " + done + " מתוך " + all;
+    for (const w of D.paths.ways) {
+      $("way-" + w.w).dataset.done = ways[w.w] ? "1" : "0";
+      $("wok-" + w.w).textContent = ways[w.w] ? "✓ " + wayLabel(ways[w.w]) : "עוד לא נבחרה";
+    }
+  }
+}
+
+function toggle(n) {
+  if (aim) {
+    // choosing a photo for a way: it does not enter the film's choice
+    const w = aim; endAim();
+    if (vAt >= 0) closeV();
+    ways[w.w] = undefined; chooseWay(w.w, "p" + n);
+    $("way-" + w.w).scrollIntoView({ block: "start" });
+    return;
+  }
+  if (pick.has(n)) pick.delete(n); else pick.add(n);
+  const box = $("it-" + n);
+  if (box) paint(box, pick.has(n));
+  save(); tally(); repaintV();
+}
+
+function ranges() {
+  const a = [...pick].sort((x, y) => x - y), out = [];
+  for (let i = 0; i < a.length; i++) {
+    let j = i; while (j + 1 < a.length && a[j + 1] === a[j] + 1) j++;
+    out.push(j > i ? a[i] + "-" + a[j] : String(a[i])); i = j;
+  }
+  return out.join(", ");
+}
+function message() {
+  const lines = ["הבחירה שלנו לסרט של " + D.subject + " (" + pick.size + " תמונות) [דף " + D.id + "]:"];
+  lines.push(pick.size ? ranges() : "אין");
+  if (D.paths) {
+    lines.push("דרכים:");
+    for (const w of D.paths.ways)
+      lines.push(w.w + ". " + w.title + ": " + (ways[w.w] ? wayLabel(ways[w.w]) : "לא נבחרה"));
+  }
+  return lines.join(NL);
+}
+const empty = () => !pick.size && !Object.keys(ways).length;
+$("send").addEventListener("click", () => {
+  if (empty()) { $("msg").textContent = "עוד לא בחרתם תמונות."; return; }
+  const url = "https://wa.me/" + D.phone + "?text=" + encodeURIComponent(message());
+  const a = el("a"); a.href = url; a.target = "_blank"; a.rel = "noopener"; document.body.append(a); a.click(); a.remove();
+  $("msg").textContent = "אם וואטסאפ לא נפתח, לחצו “העתק” ושלחו לעמית את ההודעה.";
+});
+$("copy").addEventListener("click", async () => {
+  if (empty()) { $("msg").textContent = "עוד לא בחרתם תמונות."; return; }
+  try { await navigator.clipboard.writeText(message()); $("msg").textContent = "הועתק. עכשיו הדביקו בוואטסאפ לעמית."; }
+  catch (e) { $("msg").textContent = message(); }
+});
+
+let vList = null, vAt = -1, last = null;
+function openV(list, i) { vList = list; vAt = i; last = document.activeElement;
+  $("viewer").dataset.open = "1"; document.body.style.overflow = "hidden"; paintV(); $("v-pick").focus(); }
+function closeV() { const e = vAt >= 0 ? vList[vAt] : null; vAt = -1; $("viewer").dataset.open = "0";
+  document.body.style.overflow = ""; if (e) { const b = $(e.id); if (b) b.scrollIntoView({ block: "nearest" }); }
+  if (last) last.focus(); }
+function step(d) { if (vAt < 0) return; vAt = (vAt + d + vList.length) % vList.length; paintV(); }
+function repaintV() { if (vAt >= 0) paintV(); }
+function paintV() {
+  const e = vList[vAt], on = e.on();
+  const img = $("v-img"); img.src = e.thumb;
+  const big = new Image(); big.onload = () => { if (vList[vAt] === e) img.src = big.src; }; big.src = e.big;
+  $("viewer").dataset.on = on ? "1" : "0";
+  $("v-pick").textContent = aim && vList === photoEntries ? "לבחור ל" + aim.title
+    : on ? "✓ נבחרה, לבטל" : "❤ לבחור";
+  $("v-info").textContent = e.info();
+}
+$("v-close").addEventListener("click", closeV);
+$("v-prev").addEventListener("click", () => step(-1));
+$("v-next").addEventListener("click", () => step(1));
+$("v-pick").addEventListener("click", () => { if (vAt >= 0) vList[vAt].toggle(); });
+$("v-stage").addEventListener("click", e => { if (e.target === $("v-stage")) closeV(); });
+document.addEventListener("keydown", e => { if (vAt < 0) return;
+  if (e.key === "Escape") closeV(); else if (e.key === "ArrowLeft") step(1); else if (e.key === "ArrowRight") step(-1); });
+let tx = null;
+$("v-stage").addEventListener("touchstart", e => { tx = e.touches[0].clientX; }, { passive: true });
+$("v-stage").addEventListener("touchend", e => { if (tx === null) return; const dx = e.changedTouches[0].clientX - tx; tx = null;
+  if (Math.abs(dx) > 50) step(dx > 0 ? 1 : -1); }, { passive: true });
+
+render();
+}
+</script>
+</body></html>
