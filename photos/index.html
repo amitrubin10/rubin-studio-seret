@@ -1,0 +1,627 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<meta property="og:type" content="website">
+<meta property="og:title" content="בוחרים תמונות לסרט">
+<meta property="og:description" content="מסמנים את התמונות שרוצים בסרט ושולחים בוואטסאפ. Rubin Studio">
+<meta property="og:image" content="https://amitrubin10.github.io/rubin-studio-seret/og-photos.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<title>הסרט של נועם</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Frank+Ruhl+Libre:wght@500;700&family=Assistant:wght@400;600;700&display=swap">
+<style>
+:root { color-scheme: light; --bg:#f7f3ec; --card:#fffdf9; --ink:#22262f; --soft:#6b6f7a;
+  --line:#e4ddd0; --gold:#b4883a; --pick:#c2405a; --pick-soft:#f6e1e6; --navy:#1d2a44;
+  --display:"Frank Ruhl Libre",Georgia,serif; --body:"Assistant","Segoe UI",system-ui,sans-serif; }
+@media (prefers-color-scheme: dark) { :root { color-scheme: dark; --bg:#15171c; --card:#1e2128;
+  --ink:#eeeae2; --soft:#a2a7b2; --line:#343844; --gold:#d9b267; --pick:#ef7f97;
+  --pick-soft:#3a2229; --navy:#d6def0; } }
+* { box-sizing:border-box; min-width:0; }
+body { margin:0; background:var(--bg); color:var(--ink); font:16px/1.6 var(--body);
+  padding-bottom:150px; overflow-x:clip; }
+.top { padding:28px max(16px,4vw) 8px; max-width:1100px; margin:0 auto; }
+.brand { font-size:13px; color:var(--gold); font-weight:700; letter-spacing:.02em; }
+h1 { font-family:var(--display); font-size:clamp(30px,6vw,46px); line-height:1.1; margin:6px 0 12px; }
+.intro { max-width:60ch; color:var(--soft); margin:0 0 6px; }
+.intro b { color:var(--ink); }
+.how { display:flex; flex-wrap:wrap; gap:8px 18px; font-size:14px; color:var(--soft); margin:10px 0 0; padding:0; list-style:none; }
+.how li::before { content:"• "; color:var(--gold); }
+section { max-width:1100px; margin:26px auto 0; padding:0 max(16px,4vw); }
+.chead { position:sticky; top:0; z-index:5; background:var(--bg); padding:10px 0 8px;
+  border-bottom:2px solid var(--gold); display:flex; flex-wrap:wrap; align-items:baseline; gap:4px 14px; }
+.chead h2 { font-family:var(--display); font-weight:500; font-size:26px; margin:0; }
+.chead .yrs { color:var(--soft); font-size:15px; }
+.chead .cnt { margin-inline-start:auto; font-size:14px; color:var(--soft); font-variant-numeric:tabular-nums; }
+.chead .cnt b { color:var(--ink); }
+.grid { display:grid; gap:8px; grid-template-columns:repeat(auto-fill,minmax(150px,1fr)); margin-top:12px; }
+@media (max-width:420px) { .grid { grid-template-columns:repeat(3,minmax(0,1fr)); gap:5px; } }
+.it { position:relative; aspect-ratio:1; border-radius:6px; overflow:hidden; background:var(--line); }
+.it button.sel { all:unset; cursor:pointer; position:absolute; inset:0; display:block; }
+.it img { width:100%; height:100%; object-fit:cover; display:block; transition:transform .15s; }
+.it[data-on="1"] { outline:4px solid var(--pick); outline-offset:-4px; }
+.it[data-on="1"] img { transform:scale(.94); }
+.heart { position:absolute; top:6px; inset-inline-start:6px; width:30px; height:30px; border-radius:50%;
+  display:grid; place-items:center; font-size:16px; background:rgba(255,255,255,.85); color:#999;
+  pointer-events:none; }
+.it[data-on="1"] .heart { background:var(--pick); color:#fff; }
+.zoom { position:absolute; bottom:6px; inset-inline-end:6px; width:36px; height:36px; border-radius:50%;
+  border:0; background:rgba(20,24,34,.7); color:#fff; font-size:17px; cursor:pointer; }
+.sel:focus-visible, .zoom:focus-visible, button:focus-visible { outline:3px solid var(--gold); outline-offset:2px; }
+.bar { position:fixed; inset:auto 0 0 0; z-index:20; background:var(--card); border-top:1px solid var(--line);
+  box-shadow:0 -6px 20px rgba(0,0,0,.08); padding:10px max(16px,4vw) calc(10px + env(safe-area-inset-bottom,0px)); }
+.bar-in { max-width:1100px; margin:0 auto; display:grid; gap:8px; }
+.line1 { display:flex; flex-wrap:wrap; gap:4px 16px; align-items:baseline; font-variant-numeric:tabular-nums; }
+.line1 .big { font-size:20px; font-weight:700; }
+.line1 .len { color:var(--soft); font-size:14px; }
+.meter { height:10px; border-radius:6px; background:var(--line); overflow:hidden; }
+.meter i { display:block; height:100%; width:0; background:var(--gold); transition:width .2s; }
+.meter[data-over="1"] i { background:var(--pick); }
+.btns { display:flex; gap:8px; }
+.btns button { font:inherit; font-weight:700; font-size:16px; min-height:46px; border-radius:8px; cursor:pointer; }
+.send { flex:1; border:0; background:#1f9d55; color:#fff; }
+.copy { padding:0 16px; border:1px solid var(--line); background:var(--card); color:var(--ink); }
+.msg { font-size:13px; color:var(--soft); min-height:1em; max-height:22vh; overflow:auto; white-space:pre-line; user-select:text; }
+.viewer { position:fixed; inset:0; z-index:50; background:rgba(10,12,16,.96); display:none;
+  flex-direction:column; color:#eee; }
+.viewer[data-open="1"] { display:flex; }
+.v-stage { flex:1; min-height:0; display:flex; align-items:center; justify-content:center; padding:8px; }
+.v-stage img { max-width:100%; max-height:calc(100vh - 150px); max-height:calc(100dvh - 150px); object-fit:contain; }
+.v-row { display:flex; gap:8px; justify-content:center; align-items:center; padding:10px 12px calc(12px + env(safe-area-inset-bottom,0px)); flex-wrap:wrap; }
+.v-row button { font:inherit; font-size:16px; min-height:46px; padding:0 16px; border-radius:8px; cursor:pointer;
+  border:1px solid #3a3f4b; background:#1f232b; color:#eee; }
+.v-row .v-pick { background:var(--pick); border-color:var(--pick); color:#fff; min-width:150px; font-weight:700; }
+.viewer[data-on="1"] .v-pick { background:#3a3f4b; border-color:#3a3f4b; }
+.v-top { display:flex; justify-content:space-between; align-items:center; padding:10px 12px; font-size:14px; }
+.toc { display:flex; flex-wrap:wrap; gap:6px; margin:10px 0 0; }
+.toc a { font-size:14px; color:var(--ink); text-decoration:none; border:1px solid var(--line);
+  background:var(--card); border-radius:999px; padding:4px 12px; min-height:32px; display:inline-flex; align-items:center; }
+.toc a span { color:var(--soft); margin-inline-start:6px; font-variant-numeric:tabular-nums; }
+.gh { font-family:var(--display); font-weight:500; font-size:20px; margin:22px 0 0; color:var(--navy);
+  scroll-margin-top:70px; display:flex; align-items:baseline; gap:10px; }
+.gh span { font-family:var(--body); font-size:14px; color:var(--soft); }
+.ways { max-width:1100px; margin:22px auto 0; padding:0 max(16px,4vw); }
+.ways-box { background:var(--card); border:1px solid var(--line); border-radius:12px; padding:16px max(12px,2vw) 6px; }
+.ways-box h2 { font-family:var(--display); font-weight:500; font-size:28px; margin:0; }
+.ways-box .wintro { color:var(--soft); margin:4px 0 0; max-width:62ch; }
+.ways-box .wcnt { font-size:15px; margin:8px 0 0; font-variant-numeric:tabular-nums; }
+.way { border-top:1px solid var(--line); padding:12px 0 14px; margin-top:12px; }
+.way h3 { margin:0; font-size:18px; display:flex; gap:8px; align-items:baseline; }
+.way h3 .ok { font-size:14px; color:var(--soft); font-weight:400; }
+.way[data-done="1"] h3 .ok { color:#1f9d55; font-weight:700; }
+.wrow { display:grid; grid-template-columns:repeat(5,minmax(0,1fr)); gap:8px; margin-top:8px; }
+@media (max-width:520px) { .wrow { display:flex; overflow-x:auto; scroll-snap-type:x mandatory; gap:6px; padding-bottom:4px; }
+  .wrow .it { flex:0 0 38%; scroll-snap-align:start; } }
+.it .tag { position:absolute; bottom:6px; inset-inline-start:6px; font-size:12px; background:rgba(20,24,34,.7);
+  color:#fff; border-radius:4px; padding:1px 6px; pointer-events:none; }
+.it .letter { position:absolute; top:6px; inset-inline-end:6px; font-size:13px; font-weight:700; background:rgba(255,255,255,.85);
+  color:#333; border-radius:4px; padding:0 6px; pointer-events:none; }
+.it[data-on="1"] .letter { background:var(--pick); color:#fff; }
+.wnote { margin:4px 0 0; font-size:14px; color:var(--soft); max-width:70ch; }
+.wmore { display:flex; flex-wrap:wrap; gap:8px; align-items:center; margin-top:8px; font-size:14px; }
+.wbtn { font:inherit; font-size:14px; min-height:40px; padding:6px 12px; border-radius:8px; cursor:pointer;
+  background:none; border:1px solid var(--line); color:var(--ink); }
+.wbtn:hover { border-color:var(--gold); }
+.wx { display:flex; align-items:center; gap:8px; color:#1f9d55; font-weight:700; }
+.wx img { width:64px; height:64px; object-fit:cover; border-radius:6px; border:2px solid var(--pick); }
+.aim { position:fixed; top:0; inset-inline:0; z-index:30; background:var(--navy); color:#fff; padding:10px 16px;
+  display:flex; gap:12px; align-items:center; justify-content:center; flex-wrap:wrap; font-size:15px;
+  box-shadow:0 2px 10px rgba(0,0,0,.25); }
+.aim[hidden] { display:none; }
+.aim button { font:inherit; min-height:40px; padding:4px 14px; border-radius:8px; border:1px solid #fff; background:none; color:#fff; cursor:pointer; }
+@media (prefers-color-scheme: dark) { .aim { color:#111; } .aim button { border-color:#111; color:#111; } }
+.line2 { font-size:14px; color:var(--soft); font-variant-numeric:tabular-nums; }
+.line2 b { color:var(--ink); }
+.line2[data-go="1"] { cursor:pointer; text-decoration:underline; text-underline-offset:3px; }
+.it[data-on="1"] .heart.ordn { font-size:15px; font-weight:700; }
+.wx .ord { display:inline-grid; place-items:center; width:24px; height:24px; border-radius:50%;
+  background:var(--pick); color:#fff; font-size:13px; flex:none; }
+.way[data-ok="1"] .wrow { opacity:.4; }
+.witem { flex:1 0 100%; display:flex; align-items:center; gap:8px; }
+.ways-box.wfold { padding:0; border:2px solid var(--gold); overflow:hidden;
+  box-shadow:0 4px 18px rgba(180,136,58,.18); }
+.whead { all:unset; box-sizing:border-box; width:100%; cursor:pointer; display:flex; align-items:center;
+  gap:12px; padding:16px max(14px,2vw); background:rgba(180,136,58,.13); }
+.whead:hover { background:rgba(180,136,58,.2); }
+.whead:focus-visible { outline:3px solid var(--gold); outline-offset:-3px; }
+.wht { flex:1; display:grid; gap:2px; }
+.wh2 { font-family:var(--display); font-weight:700; font-size:26px; line-height:1.2; color:var(--ink); }
+.whsub { font-size:15px; color:var(--soft); }
+.whst { font-size:14px; font-weight:700; white-space:nowrap; padding:4px 10px; border-radius:999px;
+  background:var(--card); border:1px solid var(--gold); color:var(--ink); font-variant-numeric:tabular-nums; }
+.whst[data-done="1"] { background:#1f9d55; border-color:#1f9d55; color:#fff; }
+.whchev { font-size:22px; color:var(--gold); transition:transform .2s; }
+.wfold[data-open="1"] .whchev { transform:rotate(180deg); }
+.wbody { padding:4px max(12px,2vw) 6px; }
+.wbody[hidden] { display:none; }
+.wbtn.okb { border-color:#1f9d55; color:#1f9d55; font-weight:700; }
+.wwarn { color:var(--pick); font-size:14px; font-weight:700; min-height:1em; margin:4px 0 0; }
+.wwarn:empty { display:none; }
+.whint { color:#22a05a; font-size:14px; font-weight:700; margin:6px 0 0; }
+.whint:empty { display:none; }
+.wkept { flex:1 0 100%; margin:4px 0 0; font-size:14px; color:inherit; opacity:.8; }
+.wskip { display:inline-block; margin:8px 0 0; font-size:14px; color:var(--navy); }
+.wfoot { border-top:2px solid var(--gold); margin-top:12px; padding:12px 0 12px; display:grid; gap:8px; }
+.wfoot .wcnt { margin:0; }
+@media (prefers-reduced-motion: reduce) { * { transition:none !important; } }
+</style></head><body>
+<header class="top">
+  <div class="brand">Rubin Studio</div>
+  <h1>בוחרים תמונות לסרט של נועם</h1>
+  <p class="intro" id="intro1">כאן כל התמונות ששלחתם, אחרי שהוצאנו כפולות ותמונות מטושטשות. <b>סמנו את התמונות שאתם רוצים בסרט, בערך <span id="t-target"></span>.</b> ליד כל פרק כתוב כמה מומלץ לבחור ממנו, כדי שכל התקופות ייכנסו.</p>
+  <p class="intro" id="intro2" hidden></p>
+  <ul class="how">
+    <li id="how1">לחיצה על תמונה בוחרת אותה, לחיצה נוספת מבטלת</li>
+    <li>⤢ מגדיל את התמונה</li>
+    <li>הבחירה נשמרת בטלפון, אפשר לחזור אחר כך</li>
+    <li>בסוף, "שלחו לעמית"</li>
+  </ul>
+</header>
+<div class="aim" id="aim" role="status" hidden><span id="aim-t"></span><button type="button" id="aim-x">ביטול</button></div>
+<div class="ways" id="ways" hidden></div>
+<main id="list"></main>
+
+<div class="bar" role="region" aria-label="סיכום הבחירה"><div class="bar-in">
+  <div class="line1"><span class="big" id="b-count">0</span><span id="b-of">מתוך כ-<span id="b-target"></span> תמונות</span>
+    <span class="len" id="b-len"></span></div>
+  <div class="meter" id="meter"><i id="meter-i"></i></div>
+  <div class="line2" id="b-ways" hidden></div>
+  <div class="btns"><button class="send" id="send" type="button">שלחו לעמית בוואטסאפ</button>
+    <button class="copy" id="copy" type="button">העתק</button></div>
+  <div class="msg" id="msg" aria-live="polite"></div>
+</div></div>
+
+<div class="viewer" id="viewer" role="dialog" aria-modal="true" aria-label="תמונה בגדול" data-open="0">
+  <div class="v-top"><span id="v-info"></span><button type="button" id="v-close" style="font:inherit;background:none;border:0;color:#eee;font-size:16px;min-height:44px;cursor:pointer">סגור ✕</button></div>
+  <div class="v-stage" id="v-stage"><img id="v-img" alt=""></div>
+  <div class="v-row"><button type="button" id="v-prev">→ הקודמת</button>
+    <button type="button" class="v-pick" id="v-pick">❤ לבחור</button>
+    <button type="button" id="v-next">הבאה ←</button></div>
+</div>
+
+<script>
+{
+const D = {"items": [{"n": 4, "c": 1, "up": true, "g": "baby"}, {"n": 5, "c": 1, "up": true, "g": "baby"}, {"n": 9, "c": 1, "up": true, "g": "baby"}, {"n": 12, "c": 1, "up": false, "g": "baby"}, {"n": 14, "c": 1, "up": true, "g": "baby"}, {"n": 17, "c": 1, "up": true, "g": "baby"}, {"n": 618, "c": 1, "up": false, "g": "baby"}, {"n": 22, "c": 1, "up": true, "g": "baby"}, {"n": 29, "c": 1, "up": true, "g": "baby"}, {"n": 33, "c": 1, "up": true, "g": "baby"}, {"n": 619, "c": 1, "up": true, "g": "baby"}, {"n": 36, "c": 1, "up": true, "g": "baby"}, {"n": 37, "c": 1, "up": true, "g": "baby"}, {"n": 620, "c": 1, "up": true, "g": "family"}, {"n": 44, "c": 1, "up": false, "g": "family"}, {"n": 621, "c": 1, "up": true, "g": "family"}, {"n": 45, "c": 1, "up": false, "g": "family"}, {"n": 54, "c": 1, "up": true, "g": "family"}, {"n": 59, "c": 1, "up": false, "g": "family"}, {"n": 60, "c": 1, "up": false, "g": "family"}, {"n": 61, "c": 1, "up": false, "g": "family"}, {"n": 63, "c": 1, "up": false, "g": "family"}, {"n": 78, "c": 1, "up": false, "g": "family"}, {"n": 82, "c": 1, "up": true, "g": "noam"}, {"n": 84, "c": 1, "up": true, "g": "purim"}, {"n": 92, "c": 1, "up": true, "g": "trip"}, {"n": 103, "c": 1, "up": true, "g": "trip"}, {"n": 108, "c": 1, "up": true, "g": "water"}, {"n": 110, "c": 1, "up": true, "g": "water"}, {"n": 111, "c": 1, "up": true, "g": "water"}, {"n": 118, "c": 1, "up": false, "g": "play"}, {"n": 124, "c": 2, "up": false, "g": "family"}, {"n": 129, "c": 2, "up": false, "g": "family"}, {"n": 131, "c": 2, "up": false, "g": "family"}, {"n": 132, "c": 2, "up": false, "g": "family"}, {"n": 139, "c": 2, "up": true, "g": "family"}, {"n": 145, "c": 2, "up": false, "g": "family"}, {"n": 147, "c": 2, "up": false, "g": "family"}, {"n": 148, "c": 2, "up": false, "g": "family"}, {"n": 155, "c": 2, "up": false, "g": "family"}, {"n": 156, "c": 2, "up": false, "g": "family"}, {"n": 163, "c": 2, "up": true, "g": "family"}, {"n": 164, "c": 2, "up": false, "g": "family"}, {"n": 167, "c": 2, "up": false, "g": "family"}, {"n": 168, "c": 2, "up": true, "g": "family"}, {"n": 169, "c": 2, "up": false, "g": "family"}, {"n": 170, "c": 2, "up": false, "g": "family"}, {"n": 176, "c": 2, "up": false, "g": "family"}, {"n": 186, "c": 2, "up": true, "g": "school"}, {"n": 191, "c": 2, "up": true, "g": "holiday"}, {"n": 195, "c": 2, "up": false, "g": "holiday"}, {"n": 196, "c": 2, "up": false, "g": "holiday"}, {"n": 199, "c": 2, "up": true, "g": "purim"}, {"n": 202, "c": 2, "up": false, "g": "purim"}, {"n": 203, "c": 2, "up": true, "g": "purim"}, {"n": 205, "c": 2, "up": false, "g": "purim"}, {"n": 211, "c": 2, "up": true, "g": "kodesh"}, {"n": 218, "c": 2, "up": false, "g": "kodesh"}, {"n": 224, "c": 2, "up": true, "g": "trip"}, {"n": 238, "c": 2, "up": false, "g": "trip"}, {"n": 242, "c": 2, "up": false, "g": "trip"}, {"n": 244, "c": 2, "up": false, "g": "trip"}, {"n": 245, "c": 2, "up": false, "g": "trip"}, {"n": 251, "c": 2, "up": false, "g": "water"}, {"n": 252, "c": 2, "up": false, "g": "water"}, {"n": 261, "c": 2, "up": true, "g": "play"}, {"n": 262, "c": 2, "up": false, "g": "play"}, {"n": 264, "c": 2, "up": false, "g": "play"}, {"n": 265, "c": 2, "up": true, "g": "play"}, {"n": 266, "c": 2, "up": false, "g": "play"}, {"n": 267, "c": 3, "up": false, "g": "family"}, {"n": 272, "c": 3, "up": false, "g": "family"}, {"n": 276, "c": 3, "up": true, "g": "family"}, {"n": 277, "c": 3, "up": true, "g": "family"}, {"n": 281, "c": 3, "up": false, "g": "family"}, {"n": 285, "c": 3, "up": false, "g": "family"}, {"n": 286, "c": 3, "up": false, "g": "family"}, {"n": 287, "c": 3, "up": false, "g": "family"}, {"n": 616, "c": 3, "up": true, "g": "family"}, {"n": 617, "c": 3, "up": false, "g": "family"}, {"n": 292, "c": 3, "up": true, "g": "family"}, {"n": 293, "c": 3, "up": false, "g": "family"}, {"n": 297, "c": 3, "up": false, "g": "family"}, {"n": 298, "c": 3, "up": false, "g": "family"}, {"n": 299, "c": 3, "up": true, "g": "family"}, {"n": 300, "c": 3, "up": false, "g": "family"}, {"n": 301, "c": 3, "up": true, "g": "family"}, {"n": 302, "c": 3, "up": false, "g": "family"}, {"n": 304, "c": 3, "up": true, "g": "family"}, {"n": 306, "c": 3, "up": true, "g": "family"}, {"n": 307, "c": 3, "up": true, "g": "family"}, {"n": 309, "c": 3, "up": true, "g": "family"}, {"n": 310, "c": 3, "up": false, "g": "family"}, {"n": 312, "c": 3, "up": false, "g": "family"}, {"n": 315, "c": 3, "up": true, "g": "family"}, {"n": 316, "c": 3, "up": true, "g": "family"}, {"n": 317, "c": 3, "up": false, "g": "family"}, {"n": 324, "c": 3, "up": false, "g": "family"}, {"n": 328, "c": 3, "up": false, "g": "family"}, {"n": 330, "c": 3, "up": true, "g": "family"}, {"n": 331, "c": 3, "up": true, "g": "family"}, {"n": 333, "c": 3, "up": false, "g": "family"}, {"n": 337, "c": 3, "up": true, "g": "family"}, {"n": 341, "c": 3, "up": true, "g": "family"}, {"n": 343, "c": 3, "up": true, "g": "family"}, {"n": 347, "c": 3, "up": false, "g": "family"}, {"n": 350, "c": 3, "up": true, "g": "family"}, {"n": 352, "c": 3, "up": false, "g": "family"}, {"n": 353, "c": 3, "up": false, "g": "family"}, {"n": 354, "c": 3, "up": false, "g": "family"}, {"n": 355, "c": 3, "up": true, "g": "family"}, {"n": 357, "c": 3, "up": true, "g": "family"}, {"n": 362, "c": 3, "up": true, "g": "family"}, {"n": 363, "c": 3, "up": false, "g": "family"}, {"n": 366, "c": 3, "up": false, "g": "family"}, {"n": 369, "c": 3, "up": false, "g": "family"}, {"n": 371, "c": 3, "up": false, "g": "family"}, {"n": 377, "c": 3, "up": false, "g": "family"}, {"n": 379, "c": 3, "up": false, "g": "family"}, {"n": 382, "c": 3, "up": true, "g": "family"}, {"n": 387, "c": 3, "up": false, "g": "noam"}, {"n": 388, "c": 3, "up": true, "g": "noam"}, {"n": 389, "c": 3, "up": false, "g": "noam"}, {"n": 393, "c": 3, "up": true, "g": "noam"}, {"n": 394, "c": 3, "up": true, "g": "noam"}, {"n": 396, "c": 3, "up": true, "g": "noam"}, {"n": 397, "c": 3, "up": false, "g": "noam"}, {"n": 401, "c": 3, "up": false, "g": "school"}, {"n": 402, "c": 3, "up": true, "g": "school"}, {"n": 404, "c": 3, "up": false, "g": "school"}, {"n": 405, "c": 3, "up": true, "g": "school"}, {"n": 408, "c": 3, "up": false, "g": "holiday"}, {"n": 409, "c": 3, "up": false, "g": "holiday"}, {"n": 411, "c": 3, "up": true, "g": "holiday"}, {"n": 412, "c": 3, "up": false, "g": "holiday"}, {"n": 414, "c": 3, "up": false, "g": "holiday"}, {"n": 415, "c": 3, "up": false, "g": "holiday"}, {"n": 417, "c": 3, "up": false, "g": "holiday"}, {"n": 418, "c": 3, "up": false, "g": "holiday"}, {"n": 419, "c": 3, "up": false, "g": "holiday"}, {"n": 420, "c": 3, "up": true, "g": "purim"}, {"n": 428, "c": 3, "up": false, "g": "purim"}, {"n": 430, "c": 3, "up": true, "g": "kodesh"}, {"n": 434, "c": 3, "up": false, "g": "trip"}, {"n": 435, "c": 3, "up": false, "g": "trip"}, {"n": 439, "c": 3, "up": false, "g": "trip"}, {"n": 441, "c": 3, "up": true, "g": "trip"}, {"n": 442, "c": 3, "up": false, "g": "trip"}, {"n": 443, "c": 3, "up": false, "g": "trip"}, {"n": 445, "c": 3, "up": true, "g": "trip"}, {"n": 449, "c": 3, "up": false, "g": "trip"}, {"n": 450, "c": 3, "up": false, "g": "trip"}, {"n": 451, "c": 3, "up": false, "g": "trip"}, {"n": 462, "c": 3, "up": false, "g": "trip"}, {"n": 463, "c": 3, "up": true, "g": "trip"}, {"n": 466, "c": 3, "up": true, "g": "water"}, {"n": 470, "c": 3, "up": false, "g": "water"}, {"n": 473, "c": 3, "up": false, "g": "play"}, {"n": 479, "c": 3, "up": true, "g": "play"}, {"n": 480, "c": 3, "up": true, "g": "play"}, {"n": 482, "c": 3, "up": true, "g": "play"}, {"n": 484, "c": 3, "up": false, "g": "play"}, {"n": 489, "c": 3, "up": false, "g": "play"}, {"n": 496, "c": 3, "up": true, "g": "play"}, {"n": 500, "c": 3, "up": true, "g": "friends"}, {"n": 501, "c": 3, "up": false, "g": "friends"}, {"n": 502, "c": 3, "up": false, "g": "friends"}, {"n": 503, "c": 3, "up": false, "g": "friends"}, {"n": 504, "c": 3, "up": true, "g": "friends"}, {"n": 505, "c": 3, "up": true, "g": "other"}, {"n": 507, "c": 3, "up": false, "g": "other"}, {"n": 510, "c": 4, "up": true, "g": "family"}, {"n": 513, "c": 4, "up": false, "g": "family"}, {"n": 514, "c": 4, "up": false, "g": "family"}, {"n": 517, "c": 4, "up": true, "g": "family"}, {"n": 519, "c": 4, "up": true, "g": "family"}, {"n": 524, "c": 4, "up": false, "g": "family"}, {"n": 525, "c": 4, "up": false, "g": "family"}, {"n": 528, "c": 4, "up": true, "g": "family"}, {"n": 529, "c": 4, "up": true, "g": "family"}, {"n": 530, "c": 4, "up": false, "g": "family"}, {"n": 531, "c": 4, "up": true, "g": "family"}, {"n": 537, "c": 4, "up": true, "g": "family"}, {"n": 539, "c": 4, "up": true, "g": "family"}, {"n": 541, "c": 4, "up": true, "g": "noam"}, {"n": 542, "c": 4, "up": true, "g": "noam"}, {"n": 544, "c": 4, "up": true, "g": "noam"}, {"n": 545, "c": 4, "up": false, "g": "school"}, {"n": 546, "c": 4, "up": false, "g": "school"}, {"n": 550, "c": 4, "up": false, "g": "school"}, {"n": 551, "c": 4, "up": true, "g": "school"}, {"n": 552, "c": 4, "up": false, "g": "school"}, {"n": 557, "c": 4, "up": true, "g": "holiday"}, {"n": 560, "c": 4, "up": false, "g": "kodesh"}, {"n": 565, "c": 4, "up": false, "g": "kodesh"}, {"n": 567, "c": 4, "up": false, "g": "kodesh"}, {"n": 568, "c": 4, "up": true, "g": "kodesh"}, {"n": 569, "c": 4, "up": true, "g": "kodesh"}, {"n": 573, "c": 4, "up": true, "g": "kodesh"}, {"n": 574, "c": 4, "up": true, "g": "kodesh"}, {"n": 575, "c": 4, "up": true, "g": "kodesh"}, {"n": 577, "c": 4, "up": true, "g": "kodesh"}, {"n": 578, "c": 4, "up": true, "g": "kodesh"}, {"n": 579, "c": 4, "up": true, "g": "kodesh"}, {"n": 582, "c": 4, "up": true, "g": "kodesh"}, {"n": 583, "c": 4, "up": true, "g": "kodesh"}, {"n": 584, "c": 4, "up": true, "g": "kodesh"}, {"n": 586, "c": 4, "up": false, "g": "kodesh"}, {"n": 587, "c": 4, "up": false, "g": "kodesh"}, {"n": 588, "c": 4, "up": true, "g": "trip"}, {"n": 592, "c": 4, "up": false, "g": "trip"}, {"n": 595, "c": 4, "up": false, "g": "trip"}, {"n": 597, "c": 4, "up": false, "g": "water"}, {"n": 598, "c": 4, "up": true, "g": "water"}, {"n": 601, "c": 4, "up": false, "g": "water"}, {"n": 605, "c": 4, "up": true, "g": "water"}, {"n": 606, "c": 4, "up": true, "g": "water"}, {"n": 608, "c": 4, "up": true, "g": "play"}, {"n": 609, "c": 4, "up": true, "g": "play"}, {"n": 612, "c": 4, "up": true, "g": "other"}], "chapters": [{"c": 1, "title": "נולד", "years": "2013 עד 2016", "suggest": 0, "groups": [{"k": "baby", "title": "תינוק", "count": 13}, {"k": "family", "title": "עם המשפחה", "count": 10}, {"k": "noam", "title": "רגעים שלו", "count": 1}, {"k": "purim", "title": "פורים ותחפושות", "count": 1}, {"k": "trip", "title": "טיולים ובילויים", "count": 2}, {"k": "water", "title": "ים ומים", "count": 3}, {"k": "play", "title": "משחק ותחביבים", "count": 1}]}, {"c": 2, "title": "גן", "years": "2016 עד 2019", "suggest": 0, "groups": [{"k": "family", "title": "עם המשפחה", "count": 17}, {"k": "school", "title": "גן, בית ספר וישיבה", "count": 1}, {"k": "holiday", "title": "חגים ושבת", "count": 3}, {"k": "purim", "title": "פורים ותחפושות", "count": 4}, {"k": "kodesh", "title": "תורה ותפילה", "count": 2}, {"k": "trip", "title": "טיולים ובילויים", "count": 5}, {"k": "water", "title": "ים ומים", "count": 2}, {"k": "play", "title": "משחק ותחביבים", "count": 5}]}, {"c": 3, "title": "בית ספר", "years": "2019 עד 2025", "suggest": 0, "groups": [{"k": "family", "title": "עם המשפחה", "count": 50}, {"k": "noam", "title": "רגעים שלו", "count": 7}, {"k": "school", "title": "גן, בית ספר וישיבה", "count": 4}, {"k": "holiday", "title": "חגים ושבת", "count": 9}, {"k": "purim", "title": "פורים ותחפושות", "count": 2}, {"k": "kodesh", "title": "תורה ותפילה", "count": 1}, {"k": "trip", "title": "טיולים ובילויים", "count": 12}, {"k": "water", "title": "ים ומים", "count": 2}, {"k": "play", "title": "משחק ותחביבים", "count": 7}, {"k": "friends", "title": "חברים", "count": 5}, {"k": "other", "title": "עוד רגעים", "count": 2}]}, {"c": 4, "title": "ישיבה", "years": "2025 עד 2026", "suggest": 0, "groups": [{"k": "family", "title": "עם המשפחה", "count": 13}, {"k": "noam", "title": "רגעים שלו", "count": 3}, {"k": "school", "title": "גן, בית ספר וישיבה", "count": 5}, {"k": "holiday", "title": "חגים ושבת", "count": 1}, {"k": "kodesh", "title": "תורה ותפילה", "count": 16}, {"k": "trip", "title": "טיולים ובילויים", "count": 3}, {"k": "water", "title": "ים ומים", "count": 5}, {"k": "play", "title": "משחק ותחביבים", "count": 2}, {"k": "other", "title": "עוד רגעים", "count": 1}]}], "target": 0, "phone": "972527246200", "subject": "נועם", "fixed": 48.0, "per": 2.13, "opening": 8, "minutes": 4.5, "id": "c2f409", "key": "pick-noam-44eef2-r2", "paths": {"title": "13 דרכי נועם", "intro": "לכל דרך בחרו 1 עד 3 תמונות. התמונה הראשונה שתסמנו היא המועדפת, ועליה יופיע 1. מהתמונות שתבחרו נכין תמונה מעוצבת לאותה דרך. אפשר לבחור מבין האפשרויות, כל תמונה אחרת מהדף, או לסמן שתשלחו לנו תמונה משלכם. דרך שכבר אישרתם עם עמית ולא צריך בה תמונה, סמנו “אין צורך לבחור, הדרך כבר אושרה”. הבחירה נשמרת בטלפון, ומגיעה לעמית רק כשלוחצים בסוף על הכפתור הירוק “שלחו את הדרכים לעמית בוואטסאפ”.", "ways": [{"w": 1, "key": "torah", "title": "דרך התורה", "emoji": "📚", "note": "", "cands": [{"img": "p/01-1.jpg", "big": "p/01-1b.jpg", "clip": false}, {"img": "p/01-2.jpg", "big": "p/01-2b.jpg", "clip": false}, {"img": "p/01-3.jpg", "big": "p/01-3b.jpg", "clip": false}, {"img": "p/01-4.jpg", "big": "p/01-4b.jpg", "clip": false}, {"img": "p/01-5.jpg", "big": "p/01-5b.jpg", "clip": true}]}, {"w": 2, "key": "chesed", "title": "דרך החסד והנתינה", "emoji": "🤲", "note": "כאן מתאימה תמונה של התנדבות, נתינה או עזרה לאחרים. אם אין כזו בין האפשרויות, אפשר לבחור כל תמונה אחרת מהדף, או לשלוח לנו תמונה משלכם.", "cands": [{"img": "p/02-1.jpg", "big": "p/02-1b.jpg", "clip": false}, {"img": "p/02-2.jpg", "big": "p/02-2b.jpg", "clip": false}, {"img": "p/02-3.jpg", "big": "p/02-3b.jpg", "clip": false}, {"img": "p/02-4.jpg", "big": "p/02-4b.jpg", "clip": false}, {"img": "p/02-5.jpg", "big": "p/02-5b.jpg", "clip": false}]}, {"w": 3, "key": "derech_eretz", "title": "דרך ארץ", "emoji": "🌿", "note": "", "cands": [{"img": "p/03-1.jpg", "big": "p/03-1b.jpg", "clip": false}, {"img": "p/03-2.jpg", "big": "p/03-2b.jpg", "clip": false}, {"img": "p/03-3.jpg", "big": "p/03-3b.jpg", "clip": false}, {"img": "p/03-4.jpg", "big": "p/03-4b.jpg", "clip": false}, {"img": "p/03-5.jpg", "big": "p/03-5b.jpg", "clip": true}]}, {"w": 4, "key": "avot", "title": "דרך האבות", "emoji": "📜", "note": "", "cands": [{"img": "p/04-1.jpg", "big": "p/04-1b.jpg", "clip": true}, {"img": "p/04-2.jpg", "big": "p/04-2b.jpg", "clip": false}, {"img": "p/04-3.jpg", "big": "p/04-3b.jpg", "clip": false}, {"img": "p/04-4.jpg", "big": "p/04-4b.jpg", "clip": false}, {"img": "p/04-5.jpg", "big": "p/04-5b.jpg", "clip": false}]}, {"w": 5, "key": "chevra", "title": "דרך החברות", "emoji": "🫶", "note": "", "cands": [{"img": "p/05-1.jpg", "big": "p/05-1b.jpg", "clip": false}, {"img": "p/05-2.jpg", "big": "p/05-2b.jpg", "clip": false}, {"img": "p/05-3.jpg", "big": "p/05-3b.jpg", "clip": false}, {"img": "p/05-4.jpg", "big": "p/05-4b.jpg", "clip": false}, {"img": "p/05-5.jpg", "big": "p/05-5b.jpg", "clip": false}, {"img": "p/05-6.jpg", "big": "p/05-6b.jpg", "clip": false}, {"img": "p/05-7.jpg", "big": "p/05-7b.jpg", "clip": false}]}, {"w": 6, "key": "simcha", "title": "דרך השמחה", "emoji": "😊", "note": "", "cands": [{"img": "p/06-1.jpg", "big": "p/06-1b.jpg", "clip": false}, {"img": "p/06-2.jpg", "big": "p/06-2b.jpg", "clip": false}, {"img": "p/06-3.jpg", "big": "p/06-3b.jpg", "clip": false}, {"img": "p/06-4.jpg", "big": "p/06-4b.jpg", "clip": false}, {"img": "p/06-5.jpg", "big": "p/06-5b.jpg", "clip": true}, {"img": "p/06-6.jpg", "big": "p/06-6b.jpg", "clip": false}, {"img": "p/06-7.jpg", "big": "p/06-7b.jpg", "clip": false}]}, {"w": 7, "key": "gvura", "title": "דרך הגבורה", "emoji": "💪", "note": "כאן מתאימה תמונה של צבא, חיילים או ביקור פצועים. אם אין כזו בין האפשרויות, אפשר לבחור כל תמונה אחרת מהדף, או לשלוח לנו תמונה משלכם.", "cands": [{"img": "p/07-1.jpg", "big": "p/07-1b.jpg", "clip": false}, {"img": "p/07-2.jpg", "big": "p/07-2b.jpg", "clip": false}, {"img": "p/07-3.jpg", "big": "p/07-3b.jpg", "clip": false}, {"img": "p/07-4.jpg", "big": "p/07-4b.jpg", "clip": false}, {"img": "p/07-5.jpg", "big": "p/07-5b.jpg", "clip": true}]}, {"w": 8, "key": "emuna", "title": "דרך האמונה", "emoji": "🙏", "note": "", "cands": [{"img": "p/08-1.jpg", "big": "p/08-1b.jpg", "clip": false}, {"img": "p/08-2.jpg", "big": "p/08-2b.jpg", "clip": false}, {"img": "p/08-3.jpg", "big": "p/08-3b.jpg", "clip": false}, {"img": "p/08-4.jpg", "big": "p/08-4b.jpg", "clip": false}, {"img": "p/08-5.jpg", "big": "p/08-5b.jpg", "clip": false}]}, {"w": 9, "key": "emet", "title": "דרך האמת", "emoji": "✨", "note": "כאן מתאימה תמונה של התנדבות, יושר או עמידה במילה. אם אין כזו בין האפשרויות, אפשר לבחור כל תמונה אחרת מהדף, או לשלוח לנו תמונה משלכם.", "cands": [{"img": "p/09-1.jpg", "big": "p/09-1b.jpg", "clip": false}, {"img": "p/09-2.jpg", "big": "p/09-2b.jpg", "clip": false}, {"img": "p/09-3.jpg", "big": "p/09-3b.jpg", "clip": false}, {"img": "p/09-4.jpg", "big": "p/09-4b.jpg", "clip": false}, {"img": "p/09-5.jpg", "big": "p/09-5b.jpg", "clip": false}]}, {"w": 10, "key": "noam", "title": "דרך נועם, הדרך שלו", "emoji": "💚", "note": "", "cands": [{"img": "p/10-1.jpg", "big": "p/10-1b.jpg", "clip": false}, {"img": "p/10-2.jpg", "big": "p/10-2b.jpg", "clip": false}, {"img": "p/10-3.jpg", "big": "p/10-3b.jpg", "clip": false}, {"img": "p/10-4.jpg", "big": "p/10-4b.jpg", "clip": false}, {"img": "p/10-5.jpg", "big": "p/10-5b.jpg", "clip": true}]}, {"w": 11, "key": "am_aretz", "title": "דרך אהבת העם והארץ", "emoji": "🇮🇱", "note": "", "cands": [{"img": "p/11-1.jpg", "big": "p/11-1b.jpg", "clip": false}, {"img": "p/11-2.jpg", "big": "p/11-2b.jpg", "clip": false}, {"img": "p/11-3.jpg", "big": "p/11-3b.jpg", "clip": false}, {"img": "p/11-4.jpg", "big": "p/11-4b.jpg", "clip": false}, {"img": "p/11-5.jpg", "big": "p/11-5b.jpg", "clip": false}, {"img": "p/11-6.jpg", "big": "p/11-6b.jpg", "clip": false}]}, {"w": 12, "key": "achrayut", "title": "דרך האחריות", "emoji": "🎯", "note": "", "cands": [{"img": "p/12-1.jpg", "big": "p/12-1b.jpg", "clip": false}, {"img": "p/12-2.jpg", "big": "p/12-2b.jpg", "clip": false}, {"img": "p/12-3.jpg", "big": "p/12-3b.jpg", "clip": false}, {"img": "p/12-4.jpg", "big": "p/12-4b.jpg", "clip": false}, {"img": "p/12-5.jpg", "big": "p/12-5b.jpg", "clip": true}, {"img": "p/12-6.jpg", "big": "p/12-6b.jpg", "clip": false}]}, {"w": 13, "key": "mishpacha", "title": "דרך המשפחה", "emoji": "🏡", "note": "", "cands": [{"img": "p/13-1.jpg", "big": "p/13-1b.jpg", "clip": false}, {"img": "p/13-2.jpg", "big": "p/13-2b.jpg", "clip": false}, {"img": "p/13-3.jpg", "big": "p/13-3b.jpg", "clip": false}, {"img": "p/13-4.jpg", "big": "p/13-4b.jpg", "clip": false}, {"img": "p/13-5.jpg", "big": "p/13-5b.jpg", "clip": false}]}], "max": 3}, "round": 2, "fresh": [316, 616, 617, 618, 619, 620, 621]};
+const NL = String.fromCharCode(10);
+const pick = new Set();
+const ways = {};
+try { JSON.parse(localStorage.getItem(D.key) || "[]").forEach(n => pick.add(n)); } catch (e) {}
+// Second round: every photo on the page was already chosen, so all start ticked until
+// the family saves a choice of its own on this page.
+let stored = null; try { stored = localStorage.getItem(D.key); } catch (e) {}
+if (D.round === 2 && stored === null) D.items.forEach(it => pick.add(it.n));
+// A photo Amit took off the page (a duplicate) may still be saved on the phone: it must
+// not travel in the message.
+const onPage = new Set(D.items.map(it => it.n));
+[...pick].forEach(n => { if (!onPage.has(n)) pick.delete(n); });
+// Photos added after the page went out start ticked, once: the phone remembers it has
+// shown them, so one they untick does not come back on the next visit.
+const seen = new Set();
+try { JSON.parse(localStorage.getItem(D.key + "-seen") || "[]").forEach(n => seen.add(n)); } catch (e) {}
+const fresh = new Set(D.fresh || []);
+let added = false;
+fresh.forEach(n => { if (!seen.has(n)) { pick.add(n); seen.add(n); added = true; } });
+if (added) { try { localStorage.setItem(D.key, JSON.stringify([...pick]));
+                   localStorage.setItem(D.key + "-seen", JSON.stringify([...seen])); } catch (e) {} }
+// A way holds an ordered list of up to MAX picks (first = preferred). "Already approved"
+// (second round only) is a mark of its own in wok, kept apart so that marking it never
+// throws the picks away: unmarking brings them back. Until 2026-12-10 the mark replaced
+// the picks ("ok" in ways); such a stored value is read as the mark alone. The second
+// round keeps its ways under a key of their own, so the old one-pick form never mixes in.
+const MAX = D.paths ? (D.paths.max || 1) : 1;
+const R2W = D.round === 2 && !!D.paths;
+const WKEY = D.key + (R2W ? "-ways3" : "-ways");
+const wok = {};
+try { const o = JSON.parse(localStorage.getItem(WKEY) || "{}");
+  for (const k in o) { const v = o[k];
+    if (v === "ok") { if (R2W) wok[k] = 1; }
+    else if (Array.isArray(v)) { if (v.length) ways[k] = v.slice(0, MAX); }
+    else if (v != null) ways[k] = [v]; }
+  if (R2W) { const ok = JSON.parse(localStorage.getItem(WKEY + "-ok") || "{}");
+    for (const k in ok) if (ok[k]) wok[k] = 1; } } catch (e) {}
+const $ = id => document.getElementById(id);
+const el = (t, c, txt) => { const e = document.createElement(t); if (c) e.className = c; if (txt != null) e.textContent = txt; return e; };
+const mmss = s => Math.floor(s / 60) + ":" + String(Math.round(s % 60)).padStart(2, "0");
+const num3 = n => String(n).padStart(3, "0");
+$("t-target").textContent = D.target; $("b-target").textContent = D.target;
+if (D.round === 2) {
+  $("intro1").textContent = "";
+  $("intro1").append("כאן " + D.items.length + " התמונות שבחרתם, ובהתחלה כולן מסומנות. ",
+    el("b", null, "לחיצה על תמונה מוציאה אותה מהסרט."), " הפס למטה מראה כמה זמן ייקח הסרט עם מה שנשאר.",
+    fresh.size ? " תמונות ששלחתם אחר כך מסומנות בתווית “נוספה”." : "");
+  $("how1").textContent = "לחיצה על תמונה מוציאה אותה, לחיצה נוספת מחזירה";
+}
+if (!D.target) $("b-of").textContent = "תמונות";
+
+function save() {
+  try { localStorage.setItem(D.key, JSON.stringify([...pick]));
+        if (D.paths) localStorage.setItem(WKEY, JSON.stringify(ways));
+        if (R2W) localStorage.setItem(WKEY + "-ok", JSON.stringify(wok)); } catch (e) {}
+}
+
+function tile(src, label, on, onPick, onZoom, extra) {
+  const box = el("div", "it"); box.dataset.on = on ? "1" : "0";
+  const b = el("button", "sel"); b.type = "button";
+  b.setAttribute("aria-label", label); b.setAttribute("aria-pressed", on);
+  const img = el("img"); img.src = src; img.alt = ""; img.loading = "lazy";
+  b.append(img); b.addEventListener("click", onPick);
+  const z = el("button", "zoom", "⤢"); z.type = "button"; z.setAttribute("aria-label", "הגדלה: " + label);
+  z.addEventListener("click", onZoom);
+  box.append(b, el("span", "heart", "❤"), z);
+  if (extra) extra(box);
+  return box;
+}
+function paint(box, on) {
+  box.dataset.on = on ? "1" : "0"; box.querySelector(".sel").setAttribute("aria-pressed", on);
+}
+
+const photoEntries = D.items.map(it => ({
+  id: "it-" + it.n, thumb: "t/" + num3(it.n) + ".jpg", big: "b/" + num3(it.n) + ".jpg",
+  info: () => { const ch = D.chapters.find(c => c.c === it.c); return (ch ? ch.title : "") + " · תמונה " + it.n; },
+  on: () => pick.has(it.n), toggle: () => toggle(it.n) }));
+let wayEntries = [];
+
+function renderWays() {
+  if (!D.paths) return;
+  $("intro2").hidden = false;
+  $("intro2").textContent = R2W
+    ? "בדף שני חלקים, ולכל אחד כפתור שליחה משלו. למעלה, בשורה המודגשת, " + D.paths.ways.length +
+      " הדרכים: לחיצה עליה פותחת אותן, ולכל דרך בוחרים 1 עד 3 תמונות לפי סדר העדפה, או מסמנים שהיא כבר מאושרת. מתחת, התמונות לסרט."
+    : "בדף שני חלקים. למעלה בוחרים תמונה אחת לכל אחת מ-" + D.paths.ways.length +
+      " הדרכים. מתחת בוחרים את התמונות לסרט. בסוף שולחים הכול בהודעה אחת.";
+  const host = $("ways"); host.hidden = false; host.textContent = "";
+  const box = el("div", "ways-box");
+  // Second round: the ways start folded behind one highlighted row, so the photos for
+  // the film stay close to the top. Tapping the row opens the details.
+  let body = box;
+  if (R2W) {
+    box.classList.add("wfold");
+    const head = el("button", "whead"); head.type = "button"; head.id = "w-head";
+    head.setAttribute("aria-expanded", "false"); head.setAttribute("aria-controls", "w-body");
+    const t = el("span", "wht");
+    t.append(el("span", "wh2", D.paths.title),
+      el("span", "whsub", "לחצו כאן כדי לבחור 1 עד 3 תמונות לכל דרך"));
+    const st = el("span", "whst"); st.id = "w-headcnt";
+    head.append(t, st, el("span", "whchev", "▾"));
+    head.addEventListener("click", () => openWays(head.getAttribute("aria-expanded") !== "true"));
+    body = el("div", "wbody"); body.id = "w-body"; body.hidden = true;
+    box.append(head, body);
+  } else box.append(el("h2", null, D.paths.title));
+  if (D.paths.intro) body.append(el("p", "wintro", D.paths.intro));
+  if (R2W) { const a = el("a", "wskip", "דלגו לתמונות לסרט ↓"); a.href = "#list"; body.append(a); }
+  const cnt = el("p", "wcnt"); cnt.id = "w-cnt";
+  if (!R2W) box.append(cnt);
+  wayEntries = [];
+  for (const w of D.paths.ways) {
+    const sec = el("div", "way"); sec.id = "way-" + w.w;
+    const h = el("h3"); h.append((w.emoji ? w.emoji + " " : "") + w.title);
+    const ok = el("span", "ok"); ok.id = "wok-" + w.w; h.append(ok);
+    sec.append(h);
+    if (w.note) sec.append(el("p", "wnote", w.note));
+    const row = el("div", "wrow");
+    w.cands.forEach((c, i) => {
+      const k = i + 1;
+      const entry = { id: "wc-" + w.w + "-" + k, thumb: c.img, big: c.big,
+        info: () => w.title + " · אפשרות " + k,
+        on: () => wl(w.w).includes(k), toggle: () => chooseWay(w.w, k) };
+      wayEntries.push(entry);
+      const at = wayEntries.length - 1;
+      const t = tile(c.img, w.title + ", אפשרות " + k, wl(w.w).includes(k),
+        () => chooseWay(w.w, k), () => openV(wayEntries, at),
+        b => { b.append(el("span", "letter", String(k))); if (c.clip) b.append(el("span", "tag", "מתוך סרטון")); });
+      t.id = entry.id; row.append(t);
+    });
+    const more = el("div", "wmore"); more.id = "wm-" + w.w;
+    const warn = el("p", "wwarn"); warn.id = "ww-" + w.w; warn.setAttribute("aria-live", "polite");
+    const hint = el("p", "whint"); hint.id = "wh-" + w.w; hint.setAttribute("aria-live", "polite");
+    sec.append(row, more, warn, hint); body.append(sec);
+  }
+  if (R2W) {
+    // the ways go back in a message of their own, apart from the photos for the film
+    const foot = el("div", "wfoot");
+    foot.append(cnt);
+    const btns = el("div", "btns");
+    const s = el("button", "send", "שלחו את הדרכים לעמית בוואטסאפ"); s.type = "button"; s.id = "w-send";
+    const c = el("button", "copy", "העתק"); c.type = "button"; c.id = "w-copy";
+    btns.append(s, c);
+    const m = el("div", "msg"); m.id = "w-msg"; m.setAttribute("aria-live", "polite");
+    foot.append(btns, m);
+    body.append(foot);
+    const none = () => !Object.keys(ways).length && !Object.keys(wok).length;
+    s.addEventListener("click", () => sendWA(wayMessage(), m, none(), "עוד לא בחרתם אף דרך."));
+    c.addEventListener("click", () => copyMsg(wayMessage(), m, none(), "עוד לא בחרתם אף דרך."));
+  }
+  host.append(box);
+  D.paths.ways.forEach(w => { paintCands(w); paintMore(w); if (R2W) wayHint(w.w); });
+}
+function openWays(open) {
+  const head = $("w-head"); if (!head) return;
+  head.setAttribute("aria-expanded", open ? "true" : "false");
+  $("w-body").hidden = !open;
+  $("ways").firstChild.dataset.open = open ? "1" : "0";
+}
+
+// A pick is a candidate number (1..5), "p<photo number>" for any photo on the page,
+// or "send" when the family will send a photo of their own.
+const wl = w => Array.isArray(ways[w]) ? ways[w] : [];
+const isOk = w => !!wok[w];
+const wDone = w => isOk(w) || wl(w).length > 0;
+const fromPage = v => typeof v === "string" && v[0] === "p" ? Number(v.slice(1)) : 0;
+function wayLabel(v) {
+  if (typeof v === "number") return "אפשרות " + v;
+  if (v === "send") return "נשלח תמונה משלנו";
+  if (fromPage(v)) return "תמונה " + fromPage(v);
+  return "";
+}
+function wayText(w) {
+  const a = wl(w).map(wayLabel);
+  if (isOk(w)) return ["מאושרת"].concat(a).join(", ");   // picks kept beside the mark go too
+  return a.length ? a.join(", ") : "לא נבחרה";
+}
+function paintCands(w) {
+  const a = wl(w.w);
+  w.cands.forEach((c, i) => {
+    const b = $("wc-" + w.w + "-" + (i + 1)); if (!b) return;
+    const pos = a.indexOf(i + 1);
+    paint(b, pos >= 0);
+    const ht = b.querySelector(".heart");
+    if (MAX > 1 && pos >= 0) { ht.textContent = String(pos + 1); ht.classList.add("ordn"); }
+    else { ht.textContent = "❤"; ht.classList.remove("ordn"); }
+  });
+  $("way-" + w.w).dataset.ok = isOk(w.w) ? "1" : "0";
+}
+function paintMore(w) {
+  const box = $("wm-" + w.w); if (!box) return;
+  box.textContent = "";
+  if (isOk(w.w)) {
+    const x = el("span", "wx", "✓ סימנתם: אין צורך לבחור, הדרך כבר אושרה");
+    const undo = el("button", "wbtn", "ביטול"); undo.type = "button";
+    undo.addEventListener("click", () => approve(w.w));
+    box.append(x, undo);
+    if (wl(w.w).length) box.append(el("p", "wkept",
+      "התמונות שבחרתם לדרך הזו לא נמחקו. אם תבטלו את הסימון, הן יחזרו."));
+    return;
+  }
+  const a = wl(w.w);
+  a.forEach((v, i) => {
+    if (typeof v === "number") return;   // a candidate shows on its own tile
+    const n = fromPage(v);
+    const x = el("span", "wx");
+    if (MAX > 1) x.append(el("span", "ord", String(i + 1)));
+    if (n) { const img = el("img"); img.src = "t/" + num3(n) + ".jpg"; img.alt = ""; x.append(img); }
+    x.append((MAX > 1 ? "" : "✓ ") + (n ? "בחרתם את תמונה " + n + " מהדף" : "תשלחו לנו תמונה משלכם"));
+    const undo = el("button", "wbtn", "ביטול"); undo.type = "button";
+    undo.addEventListener("click", () => chooseWay(w.w, v));
+    const item = el("div", "witem"); item.append(x, undo);   // one row each, its undo beside it
+    box.append(item);
+  });
+  const room = MAX === 1 ? !a.some(v => typeof v !== "number") : a.length < MAX;
+  if (room) {
+    const b1 = el("button", "wbtn", "תמונה אחרת מהדף"); b1.type = "button";
+    b1.addEventListener("click", () => startAim(w));
+    box.append(b1);
+    if (!a.includes("send")) {
+      const b2 = el("button", "wbtn", "נשלח תמונה משלנו"); b2.type = "button";
+      b2.addEventListener("click", () => chooseWay(w.w, "send"));
+      box.append(b2);
+    }
+  }
+  if (R2W) {
+    const b3 = el("button", "wbtn okb", "✓ אין צורך לבחור, הדרך כבר אושרה"); b3.type = "button";
+    b3.addEventListener("click", () => approve(w.w));
+    box.append(b3);
+  }
+}
+function wayWarn(w, t) { const e = $("ww-" + w); if (e) e.textContent = t; }
+
+// Tapping a pick again takes it out and the ones after it move up. A pick past MAX is
+// refused with a word, not swapped in silently. With MAX 1 a new pick replaces the old.
+// Choosing a photo in a way marked approved takes the mark off first; a photo that was
+// already kept there stays chosen rather than being taken out by the same tap.
+function chooseWay(w, v) {
+  let a = wl(w).slice();
+  const i = a.indexOf(v);
+  if (isOk(w)) {
+    delete wok[w];
+    if (i < 0 && a.length >= MAX) { wayWarn(w, "אפשר עד " + MAX + " תמונות לדרך. בטלו אחת קודם."); refreshWay(w); return; }
+    if (i < 0) { if (MAX === 1) a = [v]; else a.push(v); }
+  }
+  else if (i >= 0) a.splice(i, 1);
+  else if (MAX === 1) a = [v];
+  else if (a.length >= MAX) { wayWarn(w, "אפשר עד " + MAX + " תמונות לדרך. בטלו אחת קודם."); return; }
+  else a.push(v);
+  if (a.length) ways[w] = a; else delete ways[w];
+  wayWarn(w, "");
+  refreshWay(w);
+}
+// The mark never deletes the picks: they stay stored, and come back when it is taken off.
+function approve(w) {
+  if (isOk(w)) delete wok[w]; else wok[w] = 1;
+  wayWarn(w, "");
+  refreshWay(w);
+}
+// After every change in a way, a reminder that nothing reaches Amit until they send it.
+function wayHint(w) {
+  const e = $("wh-" + w); if (!e) return;
+  e.textContent = wDone(w)
+    ? "נשמר בטלפון. כדי שזה יגיע לעמית, בסוף לחצו על הכפתור הירוק “שלחו את הדרכים לעמית בוואטסאפ”, מתחת לדרכים."
+    : "";
+}
+function refreshWay(w) {
+  const way = D.paths.ways.find(x => x.w === w);
+  paintCands(way); paintMore(way);
+  if (R2W) wayHint(w);
+  save(); tally(); repaintV();
+}
+
+let aim = null;
+function startAim(w) {
+  aim = w;
+  $("aim-t").textContent = "בוחרים תמונה ל" + w.title + ". לחצו על תמונה ברשימה.";
+  $("aim").hidden = false;
+  $("list").scrollIntoView({ block: "start" });
+}
+function endAim() { aim = null; $("aim").hidden = true; }
+$("aim-x").addEventListener("click", () => {
+  const w = aim; endAim(); if (w) $("way-" + w.w).scrollIntoView({ block: "start" }); });
+
+function render() {
+  renderWays();
+  const host = $("list"); host.textContent = "";
+  for (const ch of D.chapters) {
+    const sec = el("section");
+    const head = el("div", "chead");
+    head.append(el("h2", null, ch.title), el("span", "yrs", ch.years));
+    const cnt = el("span", "cnt"); cnt.id = "cnt-" + ch.c; head.append(cnt);
+    sec.append(head);
+    const mine = D.items.filter(i => i.c === ch.c);
+    const groups = ch.groups && ch.groups.length ? ch.groups : [{ k: "", title: "", count: mine.length }];
+    if (groups.length > 1) {
+      const toc = el("nav", "toc"); toc.setAttribute("aria-label", "נושאים: " + ch.title);
+      for (const g of groups) {
+        const a = el("a"); a.href = "#g-" + ch.c + "-" + g.k;
+        a.append(g.title, el("span", null, String(g.count))); toc.append(a);
+      }
+      sec.append(toc);
+    }
+    for (const g of groups) {
+      if (g.title) {
+        const h = el("h3", "gh"); h.id = "g-" + ch.c + "-" + g.k;
+        h.append(g.title, el("span", null, g.count + " תמונות")); sec.append(h);
+      }
+      const grid = el("div", "grid");
+      for (const it of mine.filter(i => !g.k || i.g === g.k)) {
+        const idx = D.items.indexOf(it);
+        const t = tile("t/" + num3(it.n) + ".jpg", "תמונה " + it.n, pick.has(it.n),
+          () => toggle(it.n), () => openV(photoEntries, idx),
+          fresh.has(it.n) ? b => b.append(el("span", "tag", "נוספה")) : null);
+        t.id = "it-" + it.n; grid.append(t);
+      }
+      sec.append(grid);
+    }
+    host.append(sec);
+  }
+  tally();
+}
+
+function tally() {
+  const n = pick.size;
+  $("b-count").textContent = n;
+  const est = D.fixed + Math.max(0, n - D.opening) * D.per;
+  const cap = D.minutes * 60;
+  $("b-len").textContent = "אורך משוער " + mmss(est) + " מתוך " + mmss(cap);
+  $("meter-i").style.width = Math.min(100, 100 * est / cap) + "%";
+  $("meter").dataset.over = est > cap * 1.05 ? "1" : "0";
+  for (const ch of D.chapters) {
+    const c = D.items.filter(i => i.c === ch.c && pick.has(i.n)).length;
+    const node = $("cnt-" + ch.c);
+    node.textContent = "";
+    if (ch.suggest) node.append("בחרתם ", el("b", null, String(c)), " · מומלץ כ-" + ch.suggest);
+    else node.append(D.round === 2 ? "נשארו " : "בחרתם ", el("b", null, String(c)));
+  }
+  if (D.paths) {
+    const done = D.paths.ways.filter(w => wDone(w.w)).length, all = D.paths.ways.length;
+    const bw = $("b-ways"); bw.hidden = false; bw.textContent = "";
+    const hc = $("w-headcnt");
+    if (hc) { hc.textContent = done ? done + " מתוך " + all : "עוד לא התחלתם"; hc.dataset.done = done === all ? "1" : "0"; }
+    bw.append("דרכים: ", el("b", null, done + " מתוך " + all), R2W ? " · לבחירת הדרכים למעלה" : "");
+    $("w-cnt").textContent = (R2W ? "טיפלתם ב-" : "בחרתם ") + done + " מתוך " + all + (R2W ? " דרכים" : "");
+    for (const w of D.paths.ways) {
+      $("way-" + w.w).dataset.done = wDone(w.w) ? "1" : "0";
+      $("wok-" + w.w).textContent = wDone(w.w) ? "✓ " + wayText(w.w) : "עוד לא נבחרה";
+    }
+  }
+}
+
+function toggle(n) {
+  if (aim) {
+    // choosing a photo for a way: it does not change the film's choice
+    const w = aim; endAim();
+    if (vAt >= 0) closeV();
+    if (!wl(w.w).includes("p" + n)) chooseWay(w.w, "p" + n);
+    $("way-" + w.w).scrollIntoView({ block: "start" });
+    return;
+  }
+  if (pick.has(n)) pick.delete(n); else pick.add(n);
+  const box = $("it-" + n);
+  if (box) paint(box, pick.has(n));
+  save(); tally(); repaintV();
+}
+
+function ranges() {
+  const a = [...pick].sort((x, y) => x - y), out = [];
+  for (let i = 0; i < a.length; i++) {
+    let j = i; while (j + 1 < a.length && a[j + 1] === a[j] + 1) j++;
+    out.push(j > i ? a[i] + "-" + a[j] : String(a[i])); i = j;
+  }
+  return out.join(", ");
+}
+function message() {
+  const lines = ["הבחירה שלנו לסרט של " + D.subject + " (" + pick.size + " תמונות) [דף " + D.id + "]:"];
+  lines.push(pick.size ? ranges() : "אין");
+  if (D.paths && !R2W) {
+    lines.push("דרכים:");
+    for (const w of D.paths.ways) lines.push(w.w + ". " + w.title + ": " + wayText(w.w));
+  }
+  return lines.join(NL);
+}
+// second round: the ways travel alone, so the import can tell the two messages apart
+function wayMessage() {
+  const lines = ["הדרכים לסרט של " + D.subject + " [דף " + D.id + "]:"];
+  for (const w of D.paths.ways) lines.push(w.w + ". " + w.title + ": " + wayText(w.w));
+  return lines.join(NL);
+}
+function sendWA(text, msgEl, isEmpty, emptyText) {
+  if (isEmpty) { msgEl.textContent = emptyText; return; }
+  const url = "https://wa.me/" + D.phone + "?text=" + encodeURIComponent(text);
+  const a = el("a"); a.href = url; a.target = "_blank"; a.rel = "noopener"; document.body.append(a); a.click(); a.remove();
+  msgEl.textContent = "אם וואטסאפ לא נפתח, לחצו “העתק” ושלחו לעמית את ההודעה.";
+}
+async function copyMsg(text, msgEl, isEmpty, emptyText) {
+  if (isEmpty) { msgEl.textContent = emptyText; return; }
+  try { await navigator.clipboard.writeText(text); msgEl.textContent = "הועתק. עכשיו הדביקו בוואטסאפ לעמית."; }
+  catch (e) { msgEl.textContent = text; }
+}
+const empty = () => !pick.size && (R2W || !Object.keys(ways).length);
+if (R2W) {
+  $("send").textContent = "שלחו את התמונות לסרט בוואטסאפ";
+  $("b-ways").dataset.go = "1";
+  $("b-ways").addEventListener("click", () => { openWays(true); $("ways").scrollIntoView({ block: "start" }); });
+}
+$("send").addEventListener("click", () => sendWA(message(), $("msg"), empty(), "עוד לא בחרתם תמונות."));
+$("copy").addEventListener("click", () => copyMsg(message(), $("msg"), empty(), "עוד לא בחרתם תמונות."));
+
+let vList = null, vAt = -1, last = null;
+function openV(list, i) { vList = list; vAt = i; last = document.activeElement;
+  $("viewer").dataset.open = "1"; document.body.style.overflow = "hidden"; paintV(); $("v-pick").focus(); }
+function closeV() { const e = vAt >= 0 ? vList[vAt] : null; vAt = -1; $("viewer").dataset.open = "0";
+  document.body.style.overflow = ""; if (e) { const b = $(e.id); if (b) b.scrollIntoView({ block: "nearest" }); }
+  if (last) last.focus(); }
+function step(d) { if (vAt < 0) return; vAt = (vAt + d + vList.length) % vList.length; paintV(); }
+function repaintV() { if (vAt >= 0) paintV(); }
+function paintV() {
+  const e = vList[vAt], on = e.on();
+  const img = $("v-img"); img.src = e.thumb;
+  const big = new Image(); big.onload = () => { if (vList[vAt] === e) img.src = big.src; }; big.src = e.big;
+  $("viewer").dataset.on = on ? "1" : "0";
+  $("v-pick").textContent = aim && vList === photoEntries ? "לבחור ל" + aim.title
+    : D.round === 2 ? (on ? "✓ בסרט, להוציא" : "❤ להחזיר לסרט")
+    : on ? "✓ נבחרה, לבטל" : "❤ לבחור";
+  $("v-info").textContent = e.info();
+}
+$("v-close").addEventListener("click", closeV);
+$("v-prev").addEventListener("click", () => step(-1));
+$("v-next").addEventListener("click", () => step(1));
+$("v-pick").addEventListener("click", () => { if (vAt >= 0) vList[vAt].toggle(); });
+$("v-stage").addEventListener("click", e => { if (e.target === $("v-stage")) closeV(); });
+document.addEventListener("keydown", e => { if (vAt < 0) return;
+  if (e.key === "Escape") closeV(); else if (e.key === "ArrowLeft") step(1); else if (e.key === "ArrowRight") step(-1); });
+let tx = null;
+$("v-stage").addEventListener("touchstart", e => { tx = e.touches[0].clientX; }, { passive: true });
+$("v-stage").addEventListener("touchend", e => { if (tx === null) return; const dx = e.changedTouches[0].clientX - tx; tx = null;
+  if (Math.abs(dx) > 50) step(dx > 0 ? 1 : -1); }, { passive: true });
+
+render();
+}
+</script>
+</body></html>
